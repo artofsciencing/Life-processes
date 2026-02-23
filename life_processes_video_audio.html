@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life Processes — Video Overview with Audio</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: #050810;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px 12px 40px;
+}
+
+.player-wrap {
+  width: 100%; max-width: 860px;
+  background: #080d1a;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 0 60px rgba(0,229,255,0.15), 0 0 0 1px rgba(255,255,255,0.06);
+}
+
+/* SCREEN */
+.screen {
+  width: 100%; aspect-ratio: 16/9;
+  position: relative; overflow: hidden;
+  background: #050810;
+}
+.screen::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none; z-index: 1;
+}
+
+/* SLIDES */
+.slide {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 5%; opacity: 0; pointer-events: none;
+  transition: opacity 0.55s ease;
+}
+.slide.active { opacity: 1; pointer-events: auto; }
+
+.bg-dark   { background: radial-gradient(ellipse at 30% 30%, #0d1f3c 0%, #050810 70%); }
+.bg-green  { background: radial-gradient(ellipse at 50% 20%, #0a2a14 0%, #050810 70%); }
+.bg-red    { background: radial-gradient(ellipse at 50% 20%, #2a0d0a 0%, #050810 70%); }
+.bg-blue   { background: radial-gradient(ellipse at 50% 20%, #0a1a2a 0%, #050810 70%); }
+.bg-purple { background: radial-gradient(ellipse at 50% 20%, #1a0a2a 0%, #050810 70%); }
+.bg-gold   { background: radial-gradient(ellipse at 50% 20%, #2a1f00 0%, #050810 70%); }
+
+.slide > * { position: relative; z-index: 2; }
+
+.slide-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(1.3rem, 3.8vw, 2.5rem);
+  text-align: center; line-height: 1.2; margin-bottom: 10px;
+}
+.slide-sub  { font-size: clamp(0.65rem, 1.8vw, 0.95rem); color: rgba(255,255,255,0.55); text-align: center; margin-bottom: 16px; }
+.slide-body { font-size: clamp(0.67rem, 1.7vw, 0.92rem); text-align: center; line-height: 1.7; color: rgba(255,255,255,0.85); max-width: 680px; }
+
+.s-badge { font-size: 0.7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 3px 12px; border-radius: 20px; margin-bottom: 12px; }
+.s-hl { border-radius: 12px; padding: 11px 18px; margin: 12px 0; font-weight: 700; font-size: clamp(0.65rem, 1.65vw, 0.87rem); text-align: left; max-width: 600px; width: 100%; }
+.s-grid { display: grid; gap: 10px; width: 100%; max-width: 640px; margin-top: 10px; }
+.s-grid-2 { grid-template-columns: 1fr 1fr; }
+.s-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+.s-grid-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.s-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 12px 10px; text-align: center; font-size: clamp(0.6rem, 1.55vw, 0.8rem); }
+.s-card .ico { font-size: clamp(1.1rem, 2.2vw, 1.7rem); margin-bottom: 5px; }
+.s-card strong { display: block; margin-bottom: 3px; }
+.s-card small { color: rgba(255,255,255,0.45); }
+
+.eq-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 7px; margin: 12px 0; font-weight: 800; font-size: clamp(0.6rem, 1.5vw, 0.82rem); }
+.eq-box { border-radius: 10px; padding: 7px 12px; text-align: center; line-height: 1.3; }
+.eq-arrow { font-size: 1.3em; opacity: 0.7; }
+
+.big-icon { font-size: clamp(2.8rem, 7vw, 5.5rem); margin-bottom: 14px; animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+
+.heartbeat { animation: hb 0.85s ease-in-out infinite; }
+@keyframes hb { 0%,100%{transform:scale(1)} 14%{transform:scale(1.15)} 28%{transform:scale(1)} 42%{transform:scale(1.1)} 56%{transform:scale(1)} }
+
+.lungs-row { display: flex; gap: 14px; align-items: center; margin: 14px 0; }
+.lung-shape { width: clamp(38px,5.5vw,65px); height: clamp(52px,7.5vw,85px); border-radius: 40% 40% 55% 55%; background: linear-gradient(180deg,#ff6b6b,#c0392b); animation: breathe 4s ease-in-out infinite; box-shadow: 0 0 18px rgba(255,107,107,0.4); }
+.lung-shape.r { animation-delay: .15s; }
+@keyframes breathe { 0%,100%{transform:scaleX(1) scaleY(1)} 40%{transform:scaleX(1.3) scaleY(1.15)} }
+
+@keyframes floatUp { 0%,100%{transform:translateY(0);opacity:.8} 50%{transform:translateY(-10px);opacity:1} }
+@keyframes leafSway { 0%,100%{transform:rotate(-2deg)} 50%{transform:rotate(2deg)} }
+
+.tl { display: flex; align-items: flex-start; gap: 0; width: 100%; max-width: 600px; }
+.tl-step { flex:1; text-align:center; font-size: clamp(0.52rem,1.3vw,0.7rem); font-weight:700; padding:6px 3px; position:relative; }
+.tl-step::after { content:''; position:absolute; top:15px; left:calc(50% + 15px); width:calc(100% - 30px); height:2px; background:rgba(255,255,255,0.12); }
+.tl-step:last-child::after { display:none; }
+
+.slide-tag { position:absolute; top:12px; left:12px; z-index:5; font-size:.65rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; padding:3px 9px; border-radius:20px; background:rgba(0,0,0,.5); border:1px solid rgba(255,255,255,.1); color:rgba(255,255,255,.55); }
+.slide-num { position:absolute; top:12px; right:12px; z-index:5; font-size:.68rem; font-weight:800; color:rgba(255,255,255,.28); }
+
+/* CAPTION BAR */
+.caption-bar {
+  position: absolute; bottom: 0; left: 0; right: 0; z-index: 10;
+  background: linear-gradient(transparent, rgba(0,0,0,.82));
+  padding: 22px 20px 10px;
+  text-align: center;
+  font-size: clamp(0.62rem,1.7vw,0.86rem);
+  color: rgba(255,255,255,.92); font-weight:600;
+  min-height: 52px; display:flex; align-items:flex-end; justify-content:center; line-height:1.5;
+}
+
+/* SPEAKING INDICATOR */
+.speaking-dot {
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 20;
+  display: flex; gap: 4px; align-items: center;
+  background: rgba(0,0,0,.6); border: 1px solid rgba(0,229,255,.4);
+  border-radius: 20px; padding: 4px 12px; opacity: 0; transition: opacity .3s;
+}
+.speaking-dot.show { opacity: 1; }
+.speaking-dot span {
+  width: 5px; height: 5px; border-radius: 50%; background: #00e5ff;
+  animation: waveDot 1.2s ease-in-out infinite;
+}
+.speaking-dot span:nth-child(2) { animation-delay: .2s; }
+.speaking-dot span:nth-child(3) { animation-delay: .4s; }
+.speaking-dot .speak-label { font-size: .68rem; color: #00e5ff; font-weight: 800; margin-left: 4px; }
+@keyframes waveDot { 0%,100%{transform:scaleY(1)} 50%{transform:scaleY(2.2)} }
+
+/* VOICE SELECTOR */
+.voice-row {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  font-size: .75rem; color: rgba(255,255,255,.5);
+}
+.voice-row select {
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.15);
+  color: #fff; border-radius: 8px; padding: 4px 8px;
+  font-size: .75rem; font-family: 'Nunito', sans-serif; cursor: pointer;
+  max-width: 180px;
+}
+.voice-row select option { background: #111; }
+
+/* CONTROLS BAR */
+.controls { background: #0c1122; border-top: 1px solid rgba(255,255,255,.06); padding: 12px 18px; display: flex; flex-direction: column; gap: 10px; }
+.seekbar-wrap { position:relative; cursor:pointer; height:6px; background:rgba(255,255,255,.08); border-radius:3px; }
+.seekbar-fill { height:100%; border-radius:3px; background:linear-gradient(90deg,#00e5ff,#69ff47); pointer-events:none; }
+.seekbar-thumb { position:absolute; top:50%; transform:translateY(-50%); width:14px; height:14px; border-radius:50%; background:#fff; box-shadow:0 0 6px rgba(0,229,255,.8); pointer-events:none; }
+.c-mark { position:absolute; top:-5px; width:2px; height:16px; background:rgba(255,204,2,.55); border-radius:2px; }
+
+.ctrl-row { display:flex; align-items:center; gap:10px; }
+.btn-ctrl { background:none; border:none; cursor:pointer; color:#fff; font-size:1.2rem; padding:4px; transition:transform .15s,opacity .15s; opacity:.75; }
+.btn-ctrl:hover { transform:scale(1.2); opacity:1; }
+.btn-play { background:#00e5ff; border:none; cursor:pointer; width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1rem; color:#000; transition:all .2s; flex-shrink:0; }
+.btn-play:hover { transform:scale(1.1); box-shadow:0 0 16px rgba(0,229,255,.5); }
+.btn-mute { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); cursor:pointer; color:#fff; border-radius:8px; padding:4px 10px; font-size:.8rem; transition:all .2s; font-family:'Nunito',sans-serif; }
+.btn-mute:hover { background:rgba(255,255,255,.18); }
+.btn-mute.muted { border-color:#ff6b6b; color:#ff6b6b; background:rgba(255,107,107,.1); }
+.time-display { font-size:.76rem; color:rgba(255,255,255,.45); font-weight:700; }
+.slide-title-bar { flex:1; font-size:.8rem; font-weight:700; color:rgba(255,255,255,.65); text-align:center; }
+.speed-btn { background:rgba(255,255,255,.08); border:none; cursor:pointer; color:rgba(255,255,255,.7); font-size:.72rem; font-weight:800; border-radius:6px; padding:4px 8px; font-family:'Nunito',sans-serif; transition:all .2s; }
+.speed-btn:hover { background:rgba(255,255,255,.15); color:#fff; }
+
+.chapter-dots { display:flex; gap:6px; overflow-x:auto; padding:2px 0; scrollbar-width:none; }
+.chapter-dots::-webkit-scrollbar { display:none; }
+.cdot { flex-shrink:0; padding:4px 10px; border-radius:20px; font-size:.7rem; font-weight:700; cursor:pointer; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:rgba(255,255,255,.5); transition:all .2s; }
+.cdot.active { background:rgba(0,229,255,.15); border-color:#00e5ff; color:#00e5ff; }
+.cdot:hover { border-color:rgba(255,255,255,.3); color:#fff; }
+
+/* SLIDE ANIMS */
+.slide.active .anim-up { animation: slideUp 0.45s ease forwards; opacity: 0; }
+.slide.active .anim-up:nth-child(2) { animation-delay:.08s; }
+.slide.active .anim-up:nth-child(3) { animation-delay:.16s; }
+.slide.active .anim-up:nth-child(4) { animation-delay:.24s; }
+.slide.active .anim-up:nth-child(5) { animation-delay:.32s; }
+@keyframes slideUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+/* END */
+#slide-end .end-icon { font-size: 4rem; animation: spin 4s linear infinite; }
+@keyframes spin { to{transform:rotate(360deg)} }
+
+/* FIRST-CLICK OVERLAY */
+.start-overlay {
+  position: absolute; inset: 0; z-index: 50;
+  background: rgba(5,8,16,.88);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  backdrop-filter: blur(4px);
+}
+.start-overlay .so-icon { font-size: 3.5rem; animation: pulse 2s ease-in-out infinite; }
+.start-overlay h2 { font-family: 'Fredoka One',cursive; font-size: clamp(1.2rem,3vw,1.8rem); text-align: center; color: #fff; }
+.start-overlay p { font-size: clamp(0.7rem,1.8vw,0.88rem); color: rgba(255,255,255,.5); text-align:center; max-width:340px; }
+.btn-start {
+  background: linear-gradient(135deg,#00e5ff,#69ff47);
+  border: none; cursor: pointer; color: #000;
+  font-family: 'Fredoka One',cursive; font-size: 1rem;
+  padding: 12px 32px; border-radius: 50px;
+  box-shadow: 0 0 24px rgba(0,229,255,.4);
+  transition: transform .2s, box-shadow .2s;
+}
+.btn-start:hover { transform: scale(1.06); box-shadow: 0 0 36px rgba(0,229,255,.6); }
+
+@media(max-width:500px) { .s-grid-4{grid-template-columns:1fr 1fr} .s-grid-3{grid-template-columns:1fr 1fr} }
+</style>
+</head>
+<body>
+
+<div class="player-wrap">
+  <div class="screen" id="screen">
+
+    <!-- START OVERLAY -->
+    <div class="start-overlay" id="startOverlay">
+      <div class="so-icon">🎬</div>
+      <h2>Life Processes — Video Overview</h2>
+      <p>Tap Play to start the narrated video. Make sure your device volume is turned up!</p>
+      <button class="btn-start" onclick="userInitPlay()">▶ &nbsp;Play with Audio</button>
+    </div>
+
+    <!-- SPEAKING INDICATOR -->
+    <div class="speaking-dot" id="speakDot">
+      <span></span><span></span><span></span>
+      <div class="speak-label">Speaking…</div>
+    </div>
+
+    <!-- ══ SLIDE 0: TITLE ══ -->
+    <div class="slide active bg-dark" id="slide-0">
+      <div class="slide-tag">Class 10 · NCERT</div><div class="slide-num">1 / 14</div>
+      <div class="big-icon anim-up">🧬</div>
+      <div class="slide-title anim-up" style="background:linear-gradient(135deg,#69ff47,#00e5ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Life Processes</div>
+      <div class="slide-sub anim-up">Chapter 6 — Class 10 NCERT Biology</div>
+      <div class="slide-body anim-up" style="color:rgba(255,255,255,.5);">What makes something <em>alive</em>? Let's find out!</div>
+      <div class="caption-bar" id="cap-0">Welcome to Chapter 6 — Life Processes, Class 10 NCERT Biology.</div>
+    </div>
+
+    <!-- ══ SLIDE 1: WHAT IS LIFE ══ -->
+    <div class="slide bg-dark" id="slide-1">
+      <div class="slide-tag">Life Processes</div><div class="slide-num">2 / 14</div>
+      <div class="slide-title anim-up" style="color:#69ff47">🌱 What Are Life Processes?</div>
+      <div class="slide-body anim-up">An organism is <strong>alive</strong> if it continuously performs essential activities. These activities are called <strong>Life Processes</strong>.</div>
+      <div class="s-hl anim-up" style="background:rgba(105,255,71,.08);border-left:4px solid #69ff47;color:#c8f0c0;margin-top:12px;">⚡ Even when you sleep, your heart beats, your brain works, your cells divide — life requires a <strong>constant supply of energy!</strong></div>
+      <div class="s-grid s-grid-4 anim-up" style="margin-top:12px;">
+        <div class="s-card" style="border-color:#69ff47"><div class="ico">🍃</div><strong>Nutrition</strong><small>Get food & energy</small></div>
+        <div class="s-card" style="border-color:#ff6b6b"><div class="ico">💨</div><strong>Respiration</strong><small>Release energy</small></div>
+        <div class="s-card" style="border-color:#00e5ff"><div class="ico">❤️</div><strong>Transport</strong><small>Move materials</small></div>
+        <div class="s-card" style="border-color:#bf7fff"><div class="ico">🫘</div><strong>Excretion</strong><small>Remove waste</small></div>
+      </div>
+      <div class="caption-bar" id="cap-1">Life processes are the essential activities that keep an organism alive — Nutrition, Respiration, Transportation, and Excretion.</div>
+    </div>
+
+    <!-- ══ SLIDE 2: NUTRITION TYPES ══ -->
+    <div class="slide bg-green" id="slide-2">
+      <div class="slide-tag">Nutrition</div><div class="slide-num">3 / 14</div>
+      <div class="slide-title anim-up" style="color:#69ff47">🍃 Two Types of Nutrition</div>
+      <div class="slide-body anim-up">Organisms get nutrients in two very different ways.</div>
+      <div class="s-grid s-grid-2 anim-up" style="margin-top:16px;max-width:540px;">
+        <div class="s-card" style="border-color:#69ff47;padding:16px;">
+          <div class="ico">🌿</div>
+          <strong style="color:#69ff47">Autotrophic</strong>
+          <small style="display:block;margin-top:6px;">Make their <em>own</em> food using sunlight. Example: Plants, algae.</small>
+        </div>
+        <div class="s-card" style="border-color:#ffcc02;padding:16px;">
+          <div class="ico">🍎</div>
+          <strong style="color:#ffcc02">Heterotrophic</strong>
+          <small style="display:block;margin-top:6px;">Eat <em>other</em> organisms for food. Example: Animals, fungi.</small>
+        </div>
+      </div>
+      <div class="caption-bar" id="cap-2">Autotrophs like plants make their own food through photosynthesis. Heterotrophs like us eat other organisms to get energy.</div>
+    </div>
+
+    <!-- ══ SLIDE 3: PHOTOSYNTHESIS ══ -->
+    <div class="slide bg-green" id="slide-3">
+      <div class="slide-tag">Photosynthesis</div><div class="slide-num">4 / 14</div>
+      <div class="slide-title anim-up" style="color:#69ff47">☀️ Photosynthesis</div>
+      <div class="slide-body anim-up">Plants capture sunlight in <strong>chloroplasts</strong> using <strong>chlorophyll</strong> to convert carbon dioxide and water into glucose and oxygen.</div>
+      <div class="eq-row anim-up">
+        <div class="eq-box" style="background:rgba(85,153,255,.15);border:1px solid #5599ff">💧 6H₂O<br><small>Water</small></div>
+        <div class="eq-arrow">+</div>
+        <div class="eq-box" style="background:rgba(255,153,68,.15);border:1px solid #ff9944">💨 6CO₂<br><small>Carbon dioxide</small></div>
+        <div class="eq-arrow">+</div>
+        <div class="eq-box" style="background:rgba(255,204,2,.15);border:1px solid #ffcc02">☀️ Light</div>
+        <div class="eq-arrow">⟶</div>
+        <div class="eq-box" style="background:rgba(105,255,71,.15);border:1px solid #69ff47">🍬 Glucose</div>
+        <div class="eq-arrow">+</div>
+        <div class="eq-box" style="background:rgba(0,229,255,.15);border:1px solid #00e5ff">💨 O₂<br><small>Released!</small></div>
+      </div>
+      <svg width="200" height="100" viewBox="0 0 220 110" class="anim-up" style="margin-top:6px;">
+        <circle cx="30" cy="30" r="22" fill="#ffcc02" opacity=".9"/>
+        <line x1="50" y1="28" x2="80" y2="50" stroke="#ffcc02" stroke-width="2" stroke-dasharray="6,4" opacity=".6"/>
+        <line x1="52" y1="38" x2="80" y2="62" stroke="#ffcc02" stroke-width="2" stroke-dasharray="6,4" opacity=".4"/>
+        <path d="M90,90 Q80,55 110,35 Q148,12 170,42 Q192,68 162,88 Q135,102 90,90Z" fill="#2d7a3a" style="animation:leafSway 3s ease-in-out infinite;transform-origin:90px 90px;"/>
+        <circle cx="82" cy="65" r="6" fill="none" stroke="#00e5ff" stroke-width="1.5" style="animation:floatUp 2s ease-in-out infinite"/>
+        <text x="79" y="69" fill="#00e5ff" font-size="7" font-weight="bold">O₂</text>
+        <circle cx="70" cy="45" r="5" fill="none" stroke="#00e5ff" stroke-width="1.5" style="animation:floatUp 2s ease-in-out infinite;animation-delay:.8s"/>
+        <text x="67" y="49" fill="#00e5ff" font-size="6" font-weight="bold">O₂</text>
+      </svg>
+      <div class="caption-bar" id="cap-3">Photosynthesis converts carbon dioxide and water into glucose using sunlight, and releases oxygen as a by-product. It happens in the chloroplasts.</div>
+    </div>
+
+    <!-- ══ SLIDE 4: DIGESTION ══ -->
+    <div class="slide bg-gold" id="slide-4">
+      <div class="slide-tag">Human Digestion</div><div class="slide-num">5 / 14</div>
+      <div class="slide-title anim-up" style="color:#ffcc02">🫀 The Digestive System</div>
+      <div class="slide-body anim-up">In humans, food is broken down step by step through the <strong>alimentary canal</strong>.</div>
+      <div class="tl anim-up" style="margin-top:16px;">
+        <div class="tl-step" style="color:#ff9944"><div style="width:28px;height:28px;border-radius:50%;background:rgba(255,153,68,.2);border:2px solid #ff9944;line-height:26px;text-align:center;margin:0 auto 4px;font-size:.7rem;">👄</div>Mouth<br><small style="color:rgba(255,255,255,.35)">Amylase</small></div>
+        <div class="tl-step" style="color:#ff6b6b"><div style="width:28px;height:28px;border-radius:50%;background:rgba(255,107,107,.2);border:2px solid #ff6b6b;line-height:26px;text-align:center;margin:0 auto 4px;font-size:.7rem;">💚</div>Stomach<br><small style="color:rgba(255,255,255,.35)">HCl, Pepsin</small></div>
+        <div class="tl-step" style="color:#ffcc02"><div style="width:28px;height:28px;border-radius:50%;background:rgba(255,204,2,.2);border:2px solid #ffcc02;line-height:26px;text-align:center;margin:0 auto 4px;font-size:.7rem;">🌀</div>Sm. Intestine<br><small style="color:rgba(255,255,255,.35)">Bile, Lipase</small></div>
+        <div class="tl-step" style="color:#69ff47"><div style="width:28px;height:28px;border-radius:50%;background:rgba(105,255,71,.2);border:2px solid #69ff47;line-height:26px;text-align:center;margin:0 auto 4px;font-size:.7rem;">🟤</div>Lg. Intestine<br><small style="color:rgba(255,255,255,.35)">Water absorbed</small></div>
+        <div class="tl-step" style="color:#bf7fff"><div style="width:28px;height:28px;border-radius:50%;background:rgba(191,127,255,.2);border:2px solid #bf7fff;line-height:26px;text-align:center;margin:0 auto 4px;font-size:.7rem;">💩</div>Anus<br><small style="color:rgba(255,255,255,.35)">Waste out</small></div>
+      </div>
+      <div class="s-hl anim-up" style="background:rgba(255,204,2,.07);border-left:4px solid #ffcc02;color:#ffe88a;margin-top:12px;font-size:.82rem;">🌀 The Small Intestine is 6–7 metres long and is where <strong>most digestion AND absorption</strong> happens. Tiny finger-like <strong>villi</strong> maximise surface area!</div>
+      <div class="caption-bar" id="cap-4">Food is digested in stages: the mouth starts with starch, the stomach breaks proteins, and the small intestine completes digestion and absorbs nutrients.</div>
+    </div>
+
+    <!-- ══ SLIDE 5: RESPIRATION ══ -->
+    <div class="slide bg-red" id="slide-5">
+      <div class="slide-tag">Respiration</div><div class="slide-num">6 / 14</div>
+      <div class="slide-title anim-up" style="color:#ff6b6b">💨 Respiration ≠ Breathing!</div>
+      <div class="s-grid s-grid-2 anim-up" style="margin:14px 0;max-width:540px;">
+        <div class="s-card" style="border-color:#ff6b6b;padding:14px;text-align:left;">
+          <div class="ico" style="text-align:center">🫁</div>
+          <strong style="color:#ff6b6b">Breathing</strong><br>
+          <small>Physical movement — chest expands, you inhale oxygen-rich air, exhale carbon dioxide.</small>
+        </div>
+        <div class="s-card" style="border-color:#ffcc02;padding:14px;text-align:left;">
+          <div class="ico" style="text-align:center">⚡</div>
+          <strong style="color:#ffcc02">Cellular Respiration</strong><br>
+          <small>Chemical reaction <em>inside cells</em> that breaks glucose → releases energy as ATP.</small>
+        </div>
+      </div>
+      <div class="lungs-row anim-up">
+        <div class="lung-shape"></div>
+        <div style="font-size:clamp(.68rem,1.7vw,.88rem);text-align:center;max-width:180px;"><div style="color:#ff6b6b;font-weight:800;margin-bottom:4px">Breathing</div><small style="color:rgba(255,255,255,.5)">Diaphragm contracts → lungs expand → air rushes in</small></div>
+        <div class="lung-shape r"></div>
+      </div>
+      <div class="caption-bar" id="cap-5">Breathing is a physical process. Cellular respiration is a chemical process inside cells that converts glucose into energy using oxygen.</div>
+    </div>
+
+    <!-- ══ SLIDE 6: AEROBIC vs ANAEROBIC ══ -->
+    <div class="slide bg-red" id="slide-6">
+      <div class="slide-tag">Respiration</div><div class="slide-num">7 / 14</div>
+      <div class="slide-title anim-up" style="color:#ff6b6b">⚡ Aerobic vs Anaerobic</div>
+      <div class="s-grid s-grid-2 anim-up" style="margin:12px 0;max-width:580px;">
+        <div class="s-card" style="border-color:#69ff47;padding:14px;background:rgba(105,255,71,.05);">
+          <div class="ico">✅</div><strong style="color:#69ff47">Aerobic</strong>
+          <div style="margin:7px 0;font-size:.7rem;background:rgba(0,0,0,.3);border-radius:8px;padding:7px;line-height:1.5;">Glucose + O₂ → CO₂ + H₂O + <span style="color:#ffcc02">38 ATP</span></div>
+          <small style="color:rgba(255,255,255,.45)">With oxygen · Very efficient · In mitochondria · Normal body cells</small>
+        </div>
+        <div class="s-card" style="border-color:#ff6b6b;padding:14px;background:rgba(255,107,107,.05);">
+          <div class="ico">⚡</div><strong style="color:#ff6b6b">Anaerobic</strong>
+          <div style="margin:7px 0;font-size:.7rem;background:rgba(0,0,0,.3);border-radius:8px;padding:7px;line-height:1.5;">Glucose → Lactic acid + <span style="color:#ffcc02">2 ATP</span><br><span style="color:rgba(255,255,255,.35)">(Yeast: ethanol + CO₂)</span></div>
+          <small style="color:rgba(255,255,255,.45)">No oxygen · Less efficient · Causes muscle cramps!</small>
+        </div>
+      </div>
+      <div class="s-hl anim-up" style="background:rgba(255,107,107,.07);border-left:4px solid #ff6b6b;color:#ffbbbb;font-size:.82rem;">😫 Intense exercise causes lactic acid build-up in muscles → burning sensation and cramps! Rest helps break it down.</div>
+      <div class="caption-bar" id="cap-6">Aerobic respiration produces 38 ATP using oxygen. Anaerobic produces only 2 ATP without oxygen and causes lactic acid to build up in muscles.</div>
+    </div>
+
+    <!-- ══ SLIDE 7: ALVEOLI ══ -->
+    <div class="slide bg-red" id="slide-7">
+      <div class="slide-tag">Respiratory System</div><div class="slide-num">8 / 14</div>
+      <div class="slide-title anim-up" style="color:#ff6b6b">🫧 Alveoli — Tiny but Mighty!</div>
+      <div class="slide-body anim-up">The lungs contain 150 million <strong>alveoli</strong> — tiny air sacs where oxygen enters the blood and carbon dioxide is removed.</div>
+      <svg width="240" height="110" viewBox="0 0 260 120" class="anim-up" style="margin:8px auto;display:block;">
+        <path d="M10,60 Q60,60 80,40" stroke="#aaa" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M80,40 Q95,25 95,10" stroke="#aaa" stroke-width="4" fill="none"/>
+        <path d="M80,40 Q100,50 110,45" stroke="#aaa" stroke-width="3" fill="none"/>
+        <circle cx="95" cy="10" r="14" fill="rgba(255,107,107,.15)" stroke="#ff6b6b" stroke-width="1.5"/>
+        <circle cx="115" cy="10" r="12" fill="rgba(255,107,107,.15)" stroke="#ff6b6b" stroke-width="1.5"/>
+        <circle cx="125" cy="22" r="13" fill="rgba(255,107,107,.15)" stroke="#ff6b6b" stroke-width="1.5"/>
+        <circle cx="110" cy="45" r="12" fill="rgba(255,107,107,.15)" stroke="#ff6b6b" stroke-width="1.5"/>
+        <circle cx="130" cy="38" r="11" fill="rgba(255,107,107,.15)" stroke="#ff6b6b" stroke-width="1.5"/>
+        <path d="M130,80 Q120,55 125,22" stroke="#4466ff" stroke-width="3" fill="none" stroke-dasharray="5,3"/>
+        <path d="M150,80 Q145,55 135,22" stroke="#ff4444" stroke-width="3" fill="none" stroke-dasharray="5,3"/>
+        <text x="155" y="30" fill="#00e5ff" font-size="10" font-weight="bold">O₂ →</text>
+        <text x="155" y="46" fill="#aaa" font-size="10">← CO₂</text>
+        <text x="128" y="92" fill="#4466ff" font-size="8">Deoxygenated</text>
+        <text x="128" y="104" fill="#ff4444" font-size="8">Oxygenated</text>
+      </svg>
+      <div class="slide-body anim-up" style="font-size:.82rem;">If unfolded flat, total alveolar surface area ≈ <strong style="color:#69ff47">a tennis court!</strong> This huge area enables rapid gas exchange between lungs and blood.</div>
+      <div class="caption-bar" id="cap-7">Alveoli are one-cell thick and surrounded by capillaries. Their enormous combined surface area allows fast exchange of oxygen and carbon dioxide.</div>
+    </div>
+
+    <!-- ══ SLIDE 8: HEART ══ -->
+    <div class="slide bg-blue" id="slide-8">
+      <div class="slide-tag">Transportation</div><div class="slide-num">9 / 14</div>
+      <div class="slide-title anim-up" style="color:#00e5ff">❤️ The Heart — Double Pump</div>
+      <div class="slide-body anim-up">The human heart has <strong>4 chambers</strong> and performs <strong>double circulation</strong> — blood passes through the heart twice per cycle.</div>
+      <div style="display:flex;align-items:center;gap:14px;margin-top:12px;flex-wrap:wrap;justify-content:center;">
+        <svg class="heartbeat anim-up" width="150" height="150" viewBox="0 0 160 160">
+          <rect x="20" y="30" width="55" height="50" rx="10" fill="#c0392b"/>
+          <rect x="85" y="30" width="55" height="50" rx="10" fill="#e74c3c"/>
+          <path d="M15,95 L80,95 L75,148 Q50,158 30,145Z" fill="#962a1f"/>
+          <path d="M83,95 L148,95 L142,142 Q120,158 90,148Z" fill="#c0392b"/>
+          <line x1="78" y1="30" x2="83" y2="150" stroke="rgba(255,255,255,.2)" stroke-width="2"/>
+          <text x="47" y="52" fill="white" font-size="7" font-weight="bold" text-anchor="middle">Right Atrium</text>
+          <text x="112" y="52" fill="white" font-size="7" font-weight="bold" text-anchor="middle">Left Atrium</text>
+          <text x="47" y="122" fill="white" font-size="7" font-weight="bold" text-anchor="middle">Right Ventricle</text>
+          <text x="114" y="122" fill="white" font-size="7" font-weight="bold" text-anchor="middle">Left Ventricle</text>
+        </svg>
+        <div class="anim-up" style="max-width:250px;">
+          <div class="s-card" style="border-color:#6688ff;margin-bottom:8px;text-align:left;padding:10px;"><strong style="color:#6688ff">🔵 Pulmonary Circulation</strong><br><small>Heart → Lungs (pick up O₂) → Heart</small></div>
+          <div class="s-card" style="border-color:#ff6b6b;text-align:left;padding:10px;"><strong style="color:#ff6b6b">🔴 Systemic Circulation</strong><br><small>Heart → Whole body (deliver O₂) → Heart</small></div>
+          <div style="margin-top:8px;font-size:.72rem;color:rgba(255,255,255,.38);">The septum keeps oxygenated and deoxygenated blood completely separate!</div>
+        </div>
+      </div>
+      <div class="caption-bar" id="cap-8">The heart pumps blood in two loops: pulmonary circulation goes to the lungs for oxygen, and systemic circulation delivers that oxygen to the whole body.</div>
+    </div>
+
+    <!-- ══ SLIDE 9: BLOOD ══ -->
+    <div class="slide bg-blue" id="slide-9">
+      <div class="slide-tag">Transportation</div><div class="slide-num">10 / 14</div>
+      <div class="slide-title anim-up" style="color:#00e5ff">🩸 What's in Blood?</div>
+      <div class="s-grid s-grid-4 anim-up" style="margin:14px 0;">
+        <div class="s-card" style="border-color:#ff4444"><div class="ico">🔴</div><strong style="color:#ff4444;font-size:.76rem;">Red Blood Cells</strong><small>Carry O₂ using haemoglobin. No nucleus!</small></div>
+        <div class="s-card"><div class="ico">⚪</div><strong style="font-size:.76rem;">White Blood Cells</strong><small>Immune defence — fight infection</small></div>
+        <div class="s-card" style="border-color:#ffcc02"><div class="ico">🟡</div><strong style="color:#ffcc02;font-size:.76rem;">Platelets</strong><small>Clot blood to stop bleeding</small></div>
+        <div class="s-card"><div class="ico">💛</div><strong style="font-size:.76rem;">Plasma</strong><small>Liquid (55%). Carries nutrients & hormones</small></div>
+      </div>
+      <div class="slide-body anim-up" style="font-size:.82rem;margin-top:6px;"><strong style="color:#ff6b6b">Arteries</strong> (away from heart, thick walls) → <strong>Capillaries</strong> (1-cell thick, gas exchange) → <strong style="color:#6688ff">Veins</strong> (back to heart, have valves to prevent backflow).</div>
+      <div class="caption-bar" id="cap-9">Blood has four components: red blood cells carry oxygen, white blood cells fight disease, platelets clot wounds, and plasma carries everything in liquid form.</div>
+    </div>
+
+    <!-- ══ SLIDE 10: PLANT TRANSPORT ══ -->
+    <div class="slide bg-green" id="slide-10">
+      <div class="slide-tag">Transportation</div><div class="slide-num">11 / 14</div>
+      <div class="slide-title anim-up" style="color:#69ff47">🌿 Transport in Plants</div>
+      <div class="slide-body anim-up">Plants have two separate pipelines running through every stem.</div>
+      <div class="s-grid s-grid-2 anim-up" style="margin:12px 0;max-width:540px;">
+        <div class="s-card" style="border-color:#5599ff;background:rgba(85,153,255,.06);padding:14px;">
+          <div class="ico">💧</div><strong style="color:#5599ff">Xylem</strong>
+          <div style="margin:6px 0;font-size:.72rem;">Transports <strong>water + minerals</strong><br>Roots → Stems → Leaves</div>
+          <small style="color:rgba(255,255,255,.38)">↑ Upward only · Dead hollow cells · Driven by transpiration pull</small>
+        </div>
+        <div class="s-card" style="border-color:#69ff47;background:rgba(105,255,71,.06);padding:14px;">
+          <div class="ico">🍬</div><strong style="color:#69ff47">Phloem</strong>
+          <div style="margin:6px 0;font-size:.72rem;">Transports <strong>food (sugars)</strong><br>Leaves → All parts</div>
+          <small style="color:rgba(255,255,255,.38)">↕ Both directions · Living cells · Active transport (uses energy)</small>
+        </div>
+      </div>
+      <div class="s-hl anim-up" style="background:rgba(105,255,71,.07);border-left:4px solid #69ff47;color:#c0f0c0;font-size:.82rem;">💡 Transpiration (water evaporating from leaves) creates suction that pulls water up through xylem — exactly like drinking through a straw!</div>
+      <div class="caption-bar" id="cap-10">Xylem carries water and minerals upward from roots to leaves. Phloem transports food made by photosynthesis in both directions throughout the plant.</div>
+    </div>
+
+    <!-- ══ SLIDE 11: EXCRETION ══ -->
+    <div class="slide bg-purple" id="slide-11">
+      <div class="slide-tag">Excretion</div><div class="slide-num">12 / 14</div>
+      <div class="slide-title anim-up" style="color:#bf7fff">🫘 Excretion</div>
+      <div class="slide-body anim-up">Metabolism produces toxic waste. <strong>Excretion</strong> is the removal of these harmful metabolic by-products from the body.</div>
+      <div class="s-grid s-grid-3 anim-up" style="margin:12px 0;max-width:500px;">
+        <div class="s-card" style="border-color:#bf7fff"><div class="ico">🫘</div><strong style="color:#bf7fff;font-size:.78rem">Kidneys</strong><small>Filter blood → produce urine (water + urea)</small></div>
+        <div class="s-card" style="border-color:#ffcc02"><div class="ico">🫁</div><strong style="color:#ffcc02;font-size:.78rem">Lungs</strong><small>Remove CO₂ and water vapour during exhalation</small></div>
+        <div class="s-card" style="border-color:#69ff47"><div class="ico">💦</div><strong style="color:#69ff47;font-size:.78rem">Skin</strong><small>Sweat removes water, salts, and small amounts of urea</small></div>
+      </div>
+      <div class="s-hl anim-up" style="background:rgba(191,127,255,.08);border-left:4px solid #bf7fff;color:#ddb0ff;font-size:.82rem;">🫘 Each kidney has ~1 million <strong>nephrons</strong>. Each nephron filters blood, reabsorbs useful substances, and produces urine. Kidney failure requires a <strong>dialysis machine</strong>!</div>
+      <div class="caption-bar" id="cap-11">The kidneys are the main excretory organs. They filter about 180 litres of blood daily through one million tiny nephrons to produce about 1.5 litres of urine.</div>
+    </div>
+
+    <!-- ══ SLIDE 12: SUMMARY ══ -->
+    <div class="slide bg-dark" id="slide-12">
+      <div class="slide-tag">Summary</div><div class="slide-num">13 / 14</div>
+      <div class="slide-title anim-up" style="color:#ffcc02">⚡ Chapter Summary</div>
+      <div class="s-grid s-grid-2 anim-up" style="margin:12px 0;max-width:600px;font-size:.78rem;">
+        <div class="s-card" style="border-color:#69ff47;text-align:left;padding:12px;">
+          <strong style="color:#69ff47">🍃 Nutrition</strong>
+          <ul style="margin:6px 0 0 14px;color:rgba(255,255,255,.6);line-height:1.65;"><li>Autotrophs: photosynthesis</li><li>Heterotrophs: alimentary canal</li><li>Small intestine absorbs via villi</li></ul>
+        </div>
+        <div class="s-card" style="border-color:#ff6b6b;text-align:left;padding:12px;">
+          <strong style="color:#ff6b6b">💨 Respiration</strong>
+          <ul style="margin:6px 0 0 14px;color:rgba(255,255,255,.6);line-height:1.65;"><li>Aerobic: 38 ATP, needs O₂</li><li>Anaerobic: 2 ATP, lactic acid</li><li>Gas exchange in alveoli</li></ul>
+        </div>
+        <div class="s-card" style="border-color:#00e5ff;text-align:left;padding:12px;">
+          <strong style="color:#00e5ff">❤️ Transport</strong>
+          <ul style="margin:6px 0 0 14px;color:rgba(255,255,255,.6);line-height:1.65;"><li>4-chambered heart, double circulation</li><li>RBCs carry O₂ via haemoglobin</li><li>Xylem (water↑) Phloem (food↕)</li></ul>
+        </div>
+        <div class="s-card" style="border-color:#bf7fff;text-align:left;padding:12px;">
+          <strong style="color:#bf7fff">🫘 Excretion</strong>
+          <ul style="margin:6px 0 0 14px;color:rgba(255,255,255,.6);line-height:1.65;"><li>Kidneys → nephrons → urine</li><li>Lungs remove CO₂</li><li>Plants: stomata, leaf shedding</li></ul>
+        </div>
+      </div>
+      <div class="caption-bar" id="cap-12">All four life processes — Nutrition, Respiration, Transportation, and Excretion — are interdependent. Together, they maintain the living state of every organism.</div>
+    </div>
+
+    <!-- ══ SLIDE END ══ -->
+    <div class="slide bg-dark" id="slide-end">
+      <div class="slide-num">14 / 14</div>
+      <div class="end-icon anim-up">🏆</div>
+      <div class="slide-title anim-up" style="background:linear-gradient(135deg,#ffcc02,#69ff47,#00e5ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">You're all caught up!</div>
+      <div class="slide-body anim-up" style="color:rgba(255,255,255,.55);margin:12px 0;">Go back to the interactive lesson to explore simulations and take the quiz!</div>
+      <div class="anim-up" style="display:flex;gap:10px;justify-content:center;margin-top:14px;">
+        <span style="background:rgba(105,255,71,.15);border:1px solid #69ff47;border-radius:20px;padding:6px 14px;font-size:.8rem;font-weight:800;color:#69ff47">Nutrition</span>
+        <span style="background:rgba(255,107,107,.15);border:1px solid #ff6b6b;border-radius:20px;padding:6px 14px;font-size:.8rem;font-weight:800;color:#ff6b6b">Respiration</span>
+        <span style="background:rgba(0,229,255,.15);border:1px solid #00e5ff;border-radius:20px;padding:6px 14px;font-size:.8rem;font-weight:800;color:#00e5ff">Transport</span>
+        <span style="background:rgba(191,127,255,.15);border:1px solid #bf7fff;border-radius:20px;padding:6px 14px;font-size:.8rem;font-weight:800;color:#bf7fff">Excretion</span>
+      </div>
+      <div class="caption-bar" id="cap-end">That's Chapter 6 — Life Processes! Great work. Remember: Nutrition, Respiration, Transportation, and Excretion work together to keep every living thing alive.</div>
+    </div>
+
+  </div><!-- /screen -->
+
+  <!-- CONTROLS -->
+  <div class="controls">
+    <div class="seekbar-wrap" id="seekBar" onclick="seekClick(event)">
+      <div class="seekbar-fill" id="seekFill" style="width:0%"></div>
+      <div class="seekbar-thumb" id="seekThumb" style="left:0%"></div>
+      <div id="chapterMarks"></div>
+    </div>
+    <div class="ctrl-row">
+      <button class="btn-ctrl" onclick="prevSlide()" title="Previous">⏮</button>
+      <button class="btn-play" id="playBtn" onclick="togglePlay()">▶</button>
+      <button class="btn-ctrl" onclick="nextSlide()" title="Next">⏭</button>
+      <div class="time-display" id="timeDisplay">0:00 / 3:15</div>
+      <div class="slide-title-bar" id="slideTitleBar">Life Processes</div>
+      <button class="speed-btn" id="speedBtn" onclick="cycleSpeed()">1×</button>
+      <button class="btn-mute" id="muteBtn" onclick="toggleMute()">🔊 Audio</button>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <div class="chapter-dots" id="chapterDots"></div>
+      <div class="voice-row">
+        <span>🎙 Voice:</span>
+        <select id="voiceSelect" onchange="changeVoice()"><option>Loading voices…</option></select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="max-width:860px;width:100%;margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;font-size:.78rem;color:rgba(255,255,255,.35);">
+  <span>▶ Auto-plays 14 slides with spoken narration</span>
+  <span>·</span>
+  <span>🔊 Uses your browser's built-in text-to-speech</span>
+  <span>·</span>
+  <span>Space = play/pause · ← → = navigate · Change voice in the selector</span>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// SLIDE DATA
+// ═══════════════════════════════════════════
+const slides = [
+  { id:'slide-0',   title:'🎬 Intro',              chapter:'Intro',       dur:6  },
+  { id:'slide-1',   title:'🌱 What is Life?',      chapter:'Life',        dur:16 },
+  { id:'slide-2',   title:'🍃 Types of Nutrition', chapter:'Nutrition',   dur:13 },
+  { id:'slide-3',   title:'☀️ Photosynthesis',     chapter:'Nutrition',   dur:17 },
+  { id:'slide-4',   title:'🫀 Digestion',          chapter:'Nutrition',   dur:17 },
+  { id:'slide-5',   title:'💨 Respiration Intro',  chapter:'Respiration', dur:15 },
+  { id:'slide-6',   title:'⚡ Aerobic vs Anaerobic',chapter:'Respiration', dur:16 },
+  { id:'slide-7',   title:'🫧 Alveoli',            chapter:'Respiration', dur:14 },
+  { id:'slide-8',   title:'❤️ The Heart',          chapter:'Transport',   dur:16 },
+  { id:'slide-9',   title:'🩸 Blood',              chapter:'Transport',   dur:14 },
+  { id:'slide-10',  title:'🌿 Plant Transport',    chapter:'Transport',   dur:15 },
+  { id:'slide-11',  title:'🫘 Excretion',          chapter:'Excretion',   dur:17 },
+  { id:'slide-12',  title:'⚡ Summary',             chapter:'Summary',     dur:18 },
+  { id:'slide-end', title:'🏆 The End',            chapter:'End',         dur:10 },
+];
+
+// Full narration scripts per slide
+const narration = [
+  // 0
+  "Welcome to this video overview of Chapter 6 — Life Processes, from Class 10 NCERT Biology. In this video, we'll explore what makes something truly alive — and the four essential processes that define all living things.",
+  // 1
+  "So, what exactly are Life Processes? An organism is considered alive if it continuously carries out certain essential activities. These activities are called Life Processes. Even while you sleep, your heart is beating, your brain is active, and your cells are busy dividing. Life requires a constant supply of energy — it never truly pauses! There are four main life processes: Nutrition, Respiration, Transportation, and Excretion. All four work together.",
+  // 2
+  "Let's start with Nutrition — how organisms get their food. There are two strategies. Autotrophic nutrition means the organism makes its own food. Plants and algae do this using sunlight — it's called photosynthesis. Heterotrophic nutrition means the organism gets food by consuming other organisms. That's us — humans, animals, and fungi!",
+  // 3
+  "Photosynthesis is the process by which plants make food. It happens inside chloroplasts, tiny structures in leaf cells that contain a green pigment called chlorophyll. The equation is: 6 molecules of water, plus 6 molecules of carbon dioxide, plus light energy, produces glucose and 6 molecules of oxygen. The oxygen is released into the air — which is what we breathe! Key point: chlorophyll captures sunlight, and the energy is used to build glucose from carbon dioxide.",
+  // 4
+  "In heterotrophic nutrition, food is broken down through the alimentary canal. In the mouth, teeth chew food and salivary amylase starts breaking down starch. In the stomach, hydrochloric acid and pepsin break down proteins. The small intestine is where most digestion and absorption happens — it's 6 to 7 metres long! Bile from the liver breaks fats, and tiny finger-like projections called villi absorb nutrients into the blood. The large intestine absorbs water, and solid waste is expelled through the anus.",
+  // 5
+  "Now — Respiration! Many students confuse this with breathing. Breathing is the physical process of inhaling and exhaling air. Cellular respiration is a chemical reaction inside your cells that releases energy from glucose. You breathe in oxygen to support this chemical reaction, and breathe out carbon dioxide as a waste product. The energy released is stored as ATP molecules — the cell's energy currency.",
+  // 6
+  "There are two types of respiration. Aerobic respiration uses oxygen and produces 38 ATP molecules — very efficient! The equation is: glucose plus oxygen gives carbon dioxide, water, and energy. Anaerobic respiration happens without oxygen and only produces 2 ATP. In human muscle cells, it produces lactic acid as a by-product. That burning sensation and cramps you feel during intense exercise? That's lactic acid building up! In yeast, anaerobic respiration produces ethanol and carbon dioxide — used in baking and brewing!",
+  // 7
+  "Gas exchange happens in the lungs, specifically in tiny air sacs called alveoli. Each lung has about 150 million alveoli. Their combined surface area is roughly the size of a tennis court — which is why gas exchange is so fast and efficient. Oxygen from inhaled air passes through the thin alveolar wall into surrounding capillaries. Carbon dioxide moves the other way — from blood into the alveoli to be exhaled.",
+  // 8
+  "The Transportation system delivers oxygen and nutrients to every cell. The human heart has four chambers: the right atrium and right ventricle, and the left atrium and left ventricle. The heart performs double circulation. In pulmonary circulation, the right side pumps deoxygenated blood to the lungs, where it picks up oxygen. In systemic circulation, the left side pumps oxygenated blood to the entire body. A wall called the septum keeps the two sides separate, preventing oxygenated and deoxygenated blood from mixing.",
+  // 9
+  "Blood has four main components. Red blood cells carry oxygen using a protein called haemoglobin. Interestingly, they have no nucleus! White blood cells defend the body against infections. Platelets help clot blood to stop bleeding. And plasma — the liquid part, about 55 percent of blood — carries nutrients, hormones, and waste products. Blood travels through arteries away from the heart, through capillaries for gas exchange, and returns to the heart through veins.",
+  // 10
+  "Plants also need a transport system. They have two separate pathways. Xylem carries water and minerals upward from the roots to the leaves. It flows in only one direction. Xylem cells are dead — they're hollow tubes perfectly designed for water transport. This upward flow is driven by transpiration — water evaporating from the leaves creates a suction that pulls water up, like drinking through a straw! Phloem carries food — mainly sugars made during photosynthesis — in both directions. Phloem cells are alive and use energy for active transport.",
+  // 11
+  "Excretion is the removal of harmful metabolic waste products from the body. The kidneys are the main excretory organs. Each kidney contains about one million tiny units called nephrons. In each nephron, blood is first filtered under pressure. Then useful substances like glucose, amino acids, and most of the water are reabsorbed back into the blood. What remains — mainly water, urea, and excess salts — forms urine. The lungs also excrete carbon dioxide and water vapour. The skin excretes water, salts, and traces of urea through sweat. If kidneys fail, a dialysis machine performs the same filtration job.",
+  // 12
+  "Let's summarise the whole chapter! Nutrition: plants photosynthesise, animals digest food, and the small intestine absorbs it via villi. Respiration: aerobic gives 38 ATP with oxygen, anaerobic gives 2 ATP and produces lactic acid, and gas exchange happens in the alveoli. Transportation: the 4-chambered heart performs double circulation, red blood cells carry oxygen using haemoglobin, and plants use xylem for water and phloem for food. Excretion: kidneys filter blood through nephrons, lungs remove carbon dioxide, and skin loses salts through sweat. All four processes depend on each other!",
+  // end
+  "That's it for Chapter 6 — Life Processes! Well done for making it to the end. Remember: Nutrition gets the raw materials, Respiration converts them to energy, Transportation distributes everything, and Excretion removes the waste. Together, these four processes are what separate living things from non-living things. Go back to the interactive lesson to explore the simulations and test yourself with the quiz. Good luck!",
+];
+
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+let current = 0;
+let playing = false;
+let muted = false;
+let speedIdx = 1;
+const speeds = [0.5, 1, 1.5, 2];
+let utterance = null;
+let slideTimer = null;
+let elapsed = 0;
+let globalElapsed = 0;
+let tickInterval = null;
+let voices = [];
+let selectedVoice = null;
+
+const totalDuration = slides.reduce((a, s) => a + s.dur, 0);
+const cumulative = [];
+let c = 0;
+slides.forEach(s => { cumulative.push(c); c += s.dur; });
+
+// ═══════════════════════════════════════════
+// BUILD CHAPTER UI
+// ═══════════════════════════════════════════
+const dotsEl = document.getElementById('chapterDots');
+const marksEl = document.getElementById('chapterMarks');
+const chapters = [...new Set(slides.map(s => s.chapter))];
+chapters.forEach(ch => {
+  const btn = document.createElement('button');
+  btn.className = 'cdot';
+  btn.textContent = ch;
+  btn.onclick = () => { const i = slides.findIndex(s => s.chapter === ch); if (i >= 0) goTo(i, true); };
+  dotsEl.appendChild(btn);
+});
+slides.forEach((s, i) => {
+  if (!i) return;
+  const pct = cumulative[i] / totalDuration * 100;
+  const m = document.createElement('div');
+  m.className = 'c-mark'; m.style.left = pct + '%';
+  marksEl.appendChild(m);
+});
+
+// ═══════════════════════════════════════════
+// SPEECH SYNTHESIS
+// ═══════════════════════════════════════════
+function loadVoices() {
+  voices = window.speechSynthesis.getVoices().filter(v => v.lang.startsWith('en'));
+  if (!voices.length) voices = window.speechSynthesis.getVoices();
+  const sel = document.getElementById('voiceSelect');
+  sel.innerHTML = '';
+  voices.forEach((v, i) => {
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = v.name + (v.lang ? ` (${v.lang})` : '');
+    sel.appendChild(opt);
+  });
+  // Pick a preferred English voice
+  let preferred = voices.findIndex(v => /google.*english|samantha|karen|daniel/i.test(v.name));
+  if (preferred < 0) preferred = 0;
+  sel.value = preferred;
+  selectedVoice = voices[preferred];
+}
+window.speechSynthesis.onvoiceschanged = loadVoices;
+loadVoices();
+
+function changeVoice() {
+  const sel = document.getElementById('voiceSelect');
+  selectedVoice = voices[parseInt(sel.value)] || null;
+}
+
+function speak(text, onEnd) {
+  if (muted || !window.speechSynthesis) { if (onEnd) onEnd(); return; }
+  window.speechSynthesis.cancel();
+  utterance = new SpeechSynthesisUtterance(text);
+  if (selectedVoice) utterance.voice = selectedVoice;
+  utterance.rate = speeds[speedIdx];
+  utterance.pitch = 1;
+  utterance.volume = 1;
+  utterance.onend = () => {
+    document.getElementById('speakDot').classList.remove('show');
+    if (onEnd) onEnd();
+  };
+  utterance.onerror = () => {
+    document.getElementById('speakDot').classList.remove('show');
+    if (onEnd) onEnd();
+  };
+  utterance.onstart = () => document.getElementById('speakDot').classList.add('show');
+  window.speechSynthesis.speak(utterance);
+}
+
+function stopSpeech() {
+  window.speechSynthesis.cancel();
+  document.getElementById('speakDot').classList.remove('show');
+}
+
+// ═══════════════════════════════════════════
+// SLIDE MANAGEMENT
+// ═══════════════════════════════════════════
+function goTo(idx, fromUser) {
+  if (idx < 0 || idx >= slides.length) return;
+  stopSpeech();
+  clearTimeout(slideTimer);
+  clearInterval(tickInterval);
+
+  document.getElementById(slides[current].id).classList.remove('active');
+  current = idx;
+  elapsed = 0;
+  globalElapsed = cumulative[idx];
+  document.getElementById(slides[current].id).classList.add('active');
+  updateUI();
+
+  if (playing) runSlide();
+}
+
+function runSlide() {
+  if (!playing) return;
+  speak(narration[current], () => {
+    if (!playing) return;
+    // After speech, wait 1s then advance
+    slideTimer = setTimeout(() => {
+      if (!playing) return;
+      if (current < slides.length - 1) goTo(current + 1);
+      else stopPlay();
+    }, 1000 / speeds[speedIdx]);
+  });
+  // Tick progress
+  startTick();
+}
+
+function startTick() {
+  clearInterval(tickInterval);
+  tickInterval = setInterval(() => {
+    if (!playing) return;
+    elapsed += 0.25 * speeds[speedIdx];
+    if (elapsed > slides[current].dur) elapsed = slides[current].dur;
+    globalElapsed = cumulative[current] + elapsed;
+    updateProgressBar();
+  }, 250);
+}
+
+// ═══════════════════════════════════════════
+// PLAY / PAUSE
+// ═══════════════════════════════════════════
+function userInitPlay() {
+  document.getElementById('startOverlay').style.display = 'none';
+  startPlay();
+}
+
+function togglePlay() {
+  // First click hides overlay
+  const overlay = document.getElementById('startOverlay');
+  if (overlay.style.display !== 'none') {
+    overlay.style.display = 'none';
+  }
+  playing ? stopPlay() : startPlay();
+}
+
+function startPlay() {
+  playing = true;
+  document.getElementById('playBtn').textContent = '⏸';
+  runSlide();
+}
+
+function stopPlay() {
+  playing = false;
+  document.getElementById('playBtn').textContent = '▶';
+  stopSpeech();
+  clearTimeout(slideTimer);
+  clearInterval(tickInterval);
+}
+
+function nextSlide() {
+  const was = playing;
+  stopPlay();
+  goTo(Math.min(current + 1, slides.length - 1), true);
+  if (was) startPlay();
+}
+
+function prevSlide() {
+  const was = playing;
+  stopPlay();
+  goTo(Math.max(current - 1, 0), true);
+  if (was) startPlay();
+}
+
+// ═══════════════════════════════════════════
+// MUTE
+// ═══════════════════════════════════════════
+function toggleMute() {
+  muted = !muted;
+  const btn = document.getElementById('muteBtn');
+  btn.textContent = muted ? '🔇 Muted' : '🔊 Audio';
+  btn.classList.toggle('muted', muted);
+  if (muted) stopSpeech();
+  else if (playing) speak(narration[current], () => {
+    if (!playing) return;
+    slideTimer = setTimeout(() => { if (current < slides.length - 1) goTo(current + 1); else stopPlay(); }, 1000);
+  });
+}
+
+// ═══════════════════════════════════════════
+// SPEED
+// ═══════════════════════════════════════════
+function cycleSpeed() {
+  const was = playing;
+  stopPlay();
+  speedIdx = (speedIdx + 1) % speeds.length;
+  document.getElementById('speedBtn').textContent = speeds[speedIdx] + '×';
+  if (was) startPlay();
+}
+
+// ═══════════════════════════════════════════
+// SEEK
+// ═══════════════════════════════════════════
+function seekClick(e) {
+  const rect = document.getElementById('seekBar').getBoundingClientRect();
+  const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+  const target = pct * totalDuration;
+  let idx = 0;
+  for (let i = slides.length - 1; i >= 0; i--) { if (target >= cumulative[i]) { idx = i; break; } }
+  const was = playing;
+  stopPlay();
+  goTo(idx, true);
+  elapsed = target - cumulative[idx];
+  globalElapsed = target;
+  updateProgressBar();
+  if (was) startPlay();
+}
+
+// ═══════════════════════════════════════════
+// UI UPDATES
+// ═══════════════════════════════════════════
+function updateUI() {
+  updateProgressBar();
+  updateDots();
+  document.getElementById('slideTitleBar').textContent = slides[current].title;
+}
+
+function updateProgressBar() {
+  const pct = Math.min(100, globalElapsed / totalDuration * 100);
+  document.getElementById('seekFill').style.width = pct + '%';
+  document.getElementById('seekThumb').style.left = `calc(${pct}% - 7px)`;
+  const fmt = t => `${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+  document.getElementById('timeDisplay').textContent = `${fmt(globalElapsed)} / ${fmt(totalDuration)}`;
+}
+
+function updateDots() {
+  const ch = slides[current].chapter;
+  dotsEl.querySelectorAll('.cdot').forEach(d => d.classList.toggle('active', d.textContent === ch));
+}
+
+// ═══════════════════════════════════════════
+// KEYBOARD
+// ═══════════════════════════════════════════
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
+  if (e.code === 'ArrowRight') nextSlide();
+  if (e.code === 'ArrowLeft') prevSlide();
+  if (e.code === 'KeyM') toggleMute();
+});
+
+// INIT
+updateUI();
+</script>
+</body>
+</html>

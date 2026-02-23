@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life Processes – Class 10 NCERT Chapter 6</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --card: #111827;
+    --card2: #1a2235;
+    --accent1: #00e5ff;
+    --accent2: #69ff47;
+    --accent3: #ff6b6b;
+    --accent4: #ffcc02;
+    --accent5: #bf7fff;
+    --text: #e8f0fe;
+    --muted: #8899b0;
+    --border: #2a3550;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── STARFIELD BG ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background: radial-gradient(ellipse at 20% 10%, #0d1f3c 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, #0d2820 0%, transparent 50%);
+    pointer-events: none; z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,14,26,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex; align-items: center; gap: 8px;
+    overflow-x: auto; white-space: nowrap;
+  }
+  nav .logo {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem; color: var(--accent2);
+    padding: 14px 0; margin-right: 16px;
+    flex-shrink: 0;
+  }
+  nav button {
+    background: none; border: none; cursor: pointer;
+    color: var(--muted); font-family: 'Nunito', sans-serif;
+    font-size: 0.85rem; font-weight: 700;
+    padding: 14px 12px; border-bottom: 3px solid transparent;
+    transition: all 0.2s; flex-shrink: 0;
+  }
+  nav button:hover { color: var(--text); }
+  nav button.active { color: var(--accent1); border-bottom-color: var(--accent1); }
+
+  /* SECTIONS */
+  .section { display: none; position: relative; z-index: 1; padding: 32px 24px 64px; max-width: 960px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  h1 { font-family: 'Fredoka One', cursive; font-size: 2.4rem; line-height: 1.2; }
+  h2 { font-family: 'Fredoka One', cursive; font-size: 1.8rem; margin-bottom: 12px; }
+  h3 { font-family: 'Fredoka One', cursive; font-size: 1.3rem; margin-bottom: 8px; }
+  p { line-height: 1.75; color: #c8d8ee; margin-bottom: 12px; }
+
+  .badge {
+    display: inline-block; font-size: 0.75rem; font-weight: 800;
+    padding: 3px 10px; border-radius: 20px; letter-spacing: 0.06em;
+    text-transform: uppercase; margin-bottom: 12px;
+  }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 24px; margin-bottom: 20px;
+  }
+  .card2 { background: var(--card2); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+
+  /* HERO */
+  #hero { text-align: center; padding-top: 60px; }
+  #hero h1 { font-size: 3rem; background: linear-gradient(135deg, var(--accent2), var(--accent1)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  #hero p.sub { font-size: 1.1rem; color: var(--muted); margin: 16px 0 36px; }
+  .topic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 24px; }
+  .topic-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 24px 16px; cursor: pointer;
+    transition: all 0.25s; text-align: center;
+  }
+  .topic-card:hover { transform: translateY(-4px); border-color: var(--accent1); box-shadow: 0 8px 24px rgba(0,229,255,0.15); }
+  .topic-card .icon { font-size: 2.5rem; margin-bottom: 12px; }
+  .topic-card .title { font-weight: 800; font-size: 0.95rem; }
+  .topic-card .sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+  /* BUTTON */
+  .btn {
+    display: inline-block; padding: 12px 28px;
+    border-radius: 12px; font-weight: 800; font-size: 0.95rem;
+    cursor: pointer; border: none; transition: all 0.2s;
+    font-family: 'Nunito', sans-serif;
+  }
+  .btn-primary { background: var(--accent1); color: #000; }
+  .btn-primary:hover { transform: scale(1.04); box-shadow: 0 4px 20px rgba(0,229,255,0.4); }
+  .btn-green { background: var(--accent2); color: #000; }
+  .btn-outline { background: transparent; border: 2px solid var(--accent1); color: var(--accent1); }
+  .btn-outline:hover { background: var(--accent1); color: #000; }
+
+  /* HIGHLIGHT BOX */
+  .highlight {
+    border-left: 4px solid var(--accent1);
+    background: rgba(0,229,255,0.06);
+    border-radius: 0 12px 12px 0;
+    padding: 16px 20px; margin: 16px 0;
+  }
+  .highlight.green { border-color: var(--accent2); background: rgba(105,255,71,0.06); }
+  .highlight.red { border-color: var(--accent3); background: rgba(255,107,107,0.06); }
+  .highlight.yellow { border-color: var(--accent4); background: rgba(255,204,2,0.06); }
+  .highlight.purple { border-color: var(--accent5); background: rgba(191,127,255,0.06); }
+
+  /* TAG */
+  .tag {
+    display: inline-block; padding: 4px 12px; border-radius: 20px;
+    font-size: 0.78rem; font-weight: 700; margin: 3px;
+  }
+
+  /* ═══════════════════════════════════════
+     PHOTOSYNTHESIS SIMULATION
+  ═══════════════════════════════════════ */
+  .photo-sim {
+    background: linear-gradient(160deg, #0d2d1a 0%, #163a28 100%);
+    border: 1px solid #2a5040; border-radius: 20px;
+    padding: 28px; margin: 20px 0; position: relative; overflow: hidden;
+  }
+  .leaf-svg { width: 100%; max-width: 500px; display: block; margin: 0 auto; }
+
+  .sun-beam {
+    animation: sunPulse 2s ease-in-out infinite alternate;
+  }
+  @keyframes sunPulse { from { opacity: 0.5; } to { opacity: 1; } }
+
+  .bubble {
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); opacity: 0.8; }
+    50% { transform: translateY(-12px); opacity: 1; }
+  }
+
+  .photo-equation {
+    display: flex; align-items: center; justify-content: center;
+    flex-wrap: wrap; gap: 8px; margin: 20px 0;
+    font-weight: 800; font-size: 1rem;
+  }
+  .eq-box {
+    background: rgba(105,255,71,0.15); border: 1px solid var(--accent2);
+    border-radius: 10px; padding: 10px 16px; text-align: center;
+    font-size: 0.9rem;
+  }
+  .eq-plus { color: var(--muted); font-size: 1.2rem; }
+  .eq-arrow { color: var(--accent4); font-size: 1.4rem; }
+
+  /* SLIDER CONTROLS */
+  .sim-controls { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; }
+  .sim-control { flex: 1; min-width: 200px; }
+  .sim-control label { font-size: 0.85rem; font-weight: 700; color: var(--muted); display: block; margin-bottom: 6px; }
+  input[type=range] {
+    width: 100%; accent-color: var(--accent2);
+    height: 6px; border-radius: 3px;
+  }
+  .sim-output {
+    margin-top: 16px; background: rgba(0,0,0,0.3); border-radius: 12px;
+    padding: 16px; text-align: center;
+  }
+  .rate-bar-wrap { background: rgba(255,255,255,0.05); border-radius: 8px; overflow: hidden; height: 24px; margin-top: 8px; }
+  .rate-bar { height: 100%; background: linear-gradient(90deg, var(--accent2), var(--accent1)); border-radius: 8px; transition: width 0.4s ease; }
+
+  /* DIGESTION DIAGRAM */
+  .dig-path { display: flex; flex-direction: column; gap: 0; position: relative; }
+  .dig-organ {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 16px 20px; cursor: pointer;
+    border-left: 3px solid transparent; transition: all 0.2s;
+    border-radius: 0 12px 12px 0; margin-bottom: 4px;
+  }
+  .dig-organ:hover { border-left-color: var(--accent4); background: rgba(255,204,2,0.06); }
+  .dig-organ.selected { border-left-color: var(--accent4); background: rgba(255,204,2,0.1); }
+  .dig-organ .organ-icon { font-size: 2rem; flex-shrink: 0; }
+  .dig-organ .organ-info h4 { font-weight: 800; margin-bottom: 4px; }
+  .dig-organ .organ-info p { font-size: 0.85rem; color: var(--muted); margin: 0; }
+  .dig-detail {
+    background: rgba(255,204,2,0.08); border: 1px solid rgba(255,204,2,0.3);
+    border-radius: 12px; padding: 16px; margin-top: 8px; display: none;
+    font-size: 0.9rem; line-height: 1.7;
+  }
+  .dig-detail.show { display: block; }
+
+  /* HEART ANIMATION */
+  .heart-container {
+    display: flex; justify-content: center; align-items: center;
+    padding: 24px 0;
+  }
+  .heart-svg { animation: heartbeat 0.85s ease-in-out infinite; }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.12); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.08); }
+    56% { transform: scale(1); }
+  }
+
+  /* BLOOD FLOW */
+  .blood-flow-container {
+    background: #0a0e1a; border: 1px solid var(--border);
+    border-radius: 20px; padding: 20px; margin: 20px 0;
+    position: relative;
+  }
+
+  /* RESPIRATION CARDS */
+  .resp-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+  @media(max-width:600px) { .resp-compare { grid-template-columns: 1fr; } }
+  .resp-card {
+    border-radius: 16px; padding: 20px;
+    transition: transform 0.2s;
+  }
+  .resp-card:hover { transform: scale(1.02); }
+  .resp-aerobic { background: linear-gradient(135deg, #0a2a0a, #1a4a1a); border: 1px solid #3a7a3a; }
+  .resp-anaerobic { background: linear-gradient(135deg, #2a0a0a, #4a1a1a); border: 1px solid #7a3a3a; }
+
+  /* KIDNEY DIAGRAM */
+  .kidney-sim {
+    background: linear-gradient(160deg, #1a0a2a, #2a1a3a); border: 1px solid #4a2a6a;
+    border-radius: 20px; padding: 24px; margin: 20px 0;
+  }
+
+  /* QUIZ */
+  .quiz-q {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 24px; margin-bottom: 24px;
+  }
+  .quiz-q h4 { font-size: 1rem; font-weight: 800; margin-bottom: 16px; line-height: 1.5; }
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-opt {
+    background: var(--card2); border: 2px solid var(--border);
+    border-radius: 10px; padding: 12px 16px; cursor: pointer;
+    font-weight: 600; font-size: 0.9rem; transition: all 0.2s; text-align: left;
+    font-family: 'Nunito', sans-serif; color: var(--text); width: 100%;
+  }
+  .quiz-opt:hover { border-color: var(--accent1); background: rgba(0,229,255,0.06); }
+  .quiz-opt.correct { border-color: var(--accent2); background: rgba(105,255,71,0.1); color: var(--accent2); }
+  .quiz-opt.wrong { border-color: var(--accent3); background: rgba(255,107,107,0.1); color: var(--accent3); }
+  .quiz-opt:disabled { cursor: not-allowed; }
+  .quiz-feedback { margin-top: 12px; font-size: 0.9rem; font-weight: 700; padding: 10px 16px; border-radius: 10px; display: none; }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: rgba(105,255,71,0.1); color: var(--accent2); }
+  .quiz-feedback.bad { background: rgba(255,107,107,0.1); color: var(--accent3); }
+
+  .score-box {
+    text-align: center; padding: 40px; background: var(--card);
+    border-radius: 20px; display: none;
+  }
+  .score-box.show { display: block; }
+  .score-num { font-family: 'Fredoka One', cursive; font-size: 4rem; }
+
+  /* PROGRESS BAR */
+  .progress-bar-wrap { background: var(--border); border-radius: 20px; height: 8px; margin: 24px 0; }
+  .progress-bar { height: 100%; border-radius: 20px; background: linear-gradient(90deg, var(--accent1), var(--accent2)); transition: width 0.5s ease; }
+
+  /* ANIM IN */
+  @keyframes fadeUp { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+  .section.active > * { animation: fadeUp 0.4s ease forwards; }
+
+  /* FLOATING PARTICLES */
+  .particle-wrap { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .particle {
+    position: absolute; border-radius: 50%;
+    animation: drift linear infinite;
+    opacity: 0.15;
+  }
+  @keyframes drift {
+    from { transform: translateY(100vh) rotate(0); }
+    to { transform: translateY(-100px) rotate(360deg); }
+  }
+
+  /* TABS */
+  .tab-bar { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 8px 18px; border-radius: 30px; font-weight: 700;
+    font-size: 0.85rem; cursor: pointer; border: 2px solid var(--border);
+    background: none; color: var(--muted); transition: all 0.2s;
+    font-family: 'Nunito', sans-serif;
+  }
+  .tab-btn.active { border-color: var(--accent1); color: var(--accent1); background: rgba(0,229,255,0.08); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* BREATHING SIM */
+  .lungs-anim {
+    display: flex; justify-content: center; gap: 16px;
+    padding: 20px 0;
+  }
+  .lung {
+    width: 80px; height: 100px; border-radius: 40% 40% 60% 60%;
+    background: linear-gradient(180deg, #ff6b6b, #c0392b);
+    animation: breathe 4s ease-in-out infinite;
+    box-shadow: 0 0 20px rgba(255,107,107,0.4);
+  }
+  .lung.left { animation-delay: 0.1s; transform-origin: right center; }
+  .lung.right { animation-delay: 0.2s; transform-origin: left center; }
+  @keyframes breathe {
+    0%, 100% { transform: scaleX(1) scaleY(1); }
+    40% { transform: scaleX(1.3) scaleY(1.15); }
+  }
+  .breath-label { text-align: center; margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+  .breath-phase { font-weight: 800; color: var(--accent3); font-size: 1rem; }
+
+  /* PLANT TRANSPORT */
+  .plant-svg-wrap { display: flex; justify-content: center; padding: 16px 0; }
+
+  /* RESPONSIVE */
+  @media(max-width:640px) {
+    h1 { font-size: 2rem; }
+    .section { padding: 20px 16px 60px; }
+    #hero h1 { font-size: 2.2rem; }
+  }
+
+  /* TOOLTIP */
+  .tooltip {
+    position: relative; cursor: pointer;
+    border-bottom: 2px dotted var(--accent1); color: var(--accent1);
+  }
+  .tooltip:hover::after {
+    content: attr(data-tip);
+    position: absolute; bottom: 130%; left: 50%; transform: translateX(-50%);
+    background: #1a2235; border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 14px;
+    font-size: 0.8rem; color: var(--text); white-space: nowrap; z-index: 200;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+</style>
+</head>
+<body>
+
+<!-- Particles -->
+<div class="particle-wrap" id="particles"></div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="logo">🧬 Life Processes</div>
+  <button class="active" onclick="showSection('hero')">🏠 Home</button>
+  <button onclick="showSection('intro')">1. What is Life?</button>
+  <button onclick="showSection('nutrition')">2. Nutrition</button>
+  <button onclick="showSection('respiration')">3. Respiration</button>
+  <button onclick="showSection('transport')">4. Transport</button>
+  <button onclick="showSection('excretion')">5. Excretion</button>
+  <button onclick="showSection('quiz')">🎯 Quiz</button>
+</nav>
+
+<!-- ══════════════════════════════
+     HOME
+══════════════════════════════ -->
+<div class="section active" id="hero">
+  <h1>⚡ Life Processes</h1>
+  <p class="sub">Class 10 NCERT · Chapter 6 · Interactive Learning</p>
+
+  <div style="max-width:600px; margin: 0 auto;">
+    <div class="highlight green" style="text-align:left">
+      <strong>🤔 Big Question:</strong> What makes you <em>alive</em>? Your phone has electricity, a rock has minerals, and a plant uses sunlight — but only ONE of you is truly <em>alive</em>. This chapter explains exactly what separates living things from non-living things!
+    </div>
+  </div>
+
+  <div class="topic-grid" style="margin-top: 32px;">
+    <div class="topic-card" onclick="showSection('intro')">
+      <div class="icon">🌱</div>
+      <div class="title">What is Life?</div>
+      <div class="sub">Life processes basics</div>
+    </div>
+    <div class="topic-card" onclick="showSection('nutrition')">
+      <div class="icon">🍃</div>
+      <div class="title">Nutrition</div>
+      <div class="sub">Photosynthesis & Digestion</div>
+    </div>
+    <div class="topic-card" onclick="showSection('respiration')">
+      <div class="icon">💨</div>
+      <div class="title">Respiration</div>
+      <div class="sub">Energy from food</div>
+    </div>
+    <div class="topic-card" onclick="showSection('transport')">
+      <div class="icon">❤️</div>
+      <div class="title">Transportation</div>
+      <div class="sub">Heart, blood & plants</div>
+    </div>
+    <div class="topic-card" onclick="showSection('excretion')">
+      <div class="icon">🫘</div>
+      <div class="title">Excretion</div>
+      <div class="sub">Getting rid of waste</div>
+    </div>
+    <div class="topic-card" onclick="showSection('quiz')">
+      <div class="icon">🎯</div>
+      <div class="title">Quiz Time!</div>
+      <div class="sub">Test your knowledge</div>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top: 40px;">
+    <button class="btn btn-primary" onclick="showSection('intro')">Start Learning →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     1. INTRO — WHAT IS LIFE?
+══════════════════════════════ -->
+<div class="section" id="intro">
+  <span class="badge" style="background: rgba(105,255,71,0.2); color: var(--accent2);">Section 1</span>
+  <h2>🌱 What Are Life Processes?</h2>
+
+  <div class="card">
+    <p>Imagine you're looking at a rock and a plant. Both are just sitting there. But only one of them is <strong>alive</strong>. How do we know?</p>
+    <p>Scientists say an organism is alive if it performs certain <strong>Life Processes</strong> — essential activities needed to keep itself alive and functioning.</p>
+
+    <div class="highlight green">
+      <strong>📖 Definition:</strong> The processes that together maintain the living state of an organism are called <strong>Life Processes</strong>.
+    </div>
+  </div>
+
+  <h3 style="margin-top: 24px;">The 4 Big Life Processes</h3>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 16px 0;">
+    <div class="card2" style="border-left: 4px solid var(--accent2); cursor:pointer;" onclick="showSection('nutrition')">
+      <div style="font-size:1.8rem">🍃</div>
+      <h3 style="color: var(--accent2)">Nutrition</h3>
+      <p style="font-size:0.85rem; margin:0">Getting energy & raw materials from food</p>
+    </div>
+    <div class="card2" style="border-left: 4px solid var(--accent3); cursor:pointer;" onclick="showSection('respiration')">
+      <div style="font-size:1.8rem">💨</div>
+      <h3 style="color: var(--accent3)">Respiration</h3>
+      <p style="font-size:0.85rem; margin:0">Breaking down food to release energy</p>
+    </div>
+    <div class="card2" style="border-left: 4px solid var(--accent1); cursor:pointer;" onclick="showSection('transport')">
+      <div style="font-size:1.8rem">❤️</div>
+      <h3 style="color: var(--accent1)">Transportation</h3>
+      <p style="font-size:0.85rem; margin:0">Moving materials around the body</p>
+    </div>
+    <div class="card2" style="border-left: 4px solid var(--accent5); cursor:pointer;" onclick="showSection('excretion')">
+      <div style="font-size:1.8rem">🫘</div>
+      <h3 style="color: var(--accent5)">Excretion</h3>
+      <p style="font-size:0.85rem; margin:0">Removing harmful waste products</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top: 20px;">
+    <h3>🔬 Why do living things need energy?</h3>
+    <p>Living things constantly work against a process called <strong>entropy</strong> (disorder). Your body is continuously breaking down and being rebuilt. All these chemical reactions need <strong>energy</strong>.</p>
+    <div class="highlight yellow">
+      <strong>🧠 Key Concept:</strong> Even when you're sleeping, your body is busy — your heart is beating, your brain is working, your cells are dividing. Life never truly "pauses" — it requires a <strong>constant supply of energy</strong>.
+    </div>
+    <p>This is why life processes never stop until the organism dies!</p>
+  </div>
+
+  <div class="card">
+    <h3>⚗️ How do organisms get this energy?</h3>
+    <p>Through a process called <strong>Cellular Respiration</strong> — but first, organisms need to get the right <em>raw materials</em> (food). This is the job of <strong>Nutrition</strong>.</p>
+    <p>The flow looks like this:</p>
+    <div style="display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px; margin:16px 0; font-weight:800; font-size:0.9rem;">
+      <div class="eq-box" style="background:rgba(105,255,71,0.1); border-color:var(--accent2)">🍃 Nutrition<br><small>Get food</small></div>
+      <div class="eq-arrow">→</div>
+      <div class="eq-box" style="background:rgba(255,107,107,0.1); border-color:var(--accent3)">💨 Respiration<br><small>Release energy</small></div>
+      <div class="eq-arrow">→</div>
+      <div class="eq-box" style="background:rgba(0,229,255,0.1); border-color:var(--accent1)">❤️ Transport<br><small>Move it around</small></div>
+      <div class="eq-arrow">→</div>
+      <div class="eq-box" style="background:rgba(191,127,255,0.1); border-color:var(--accent5)">🫘 Excretion<br><small>Remove waste</small></div>
+    </div>
+    <p style="text-align:center; color:var(--muted); font-size:0.85rem;">All 4 processes work TOGETHER — they are interdependent!</p>
+  </div>
+
+  <div style="text-align:center; margin-top:24px;">
+    <button class="btn btn-primary" onclick="showSection('nutrition')">Next: Nutrition →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     2. NUTRITION
+══════════════════════════════ -->
+<div class="section" id="nutrition">
+  <span class="badge" style="background: rgba(105,255,71,0.2); color: var(--accent2);">Section 2</span>
+  <h2>🍃 Nutrition</h2>
+  <p>Nutrition is the process of taking in and using food. There are two main types:</p>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('nutrition', 'autotrophic')">🌿 Autotrophic (Plants)</button>
+    <button class="tab-btn" onclick="switchTab('nutrition', 'heterotrophic')">🫀 Heterotrophic (Animals)</button>
+  </div>
+
+  <!-- AUTOTROPHIC TAB -->
+  <div class="tab-panel active" id="nutrition-autotrophic">
+    <div class="card">
+      <h3>🌿 Autotrophic Nutrition — Making Your Own Food!</h3>
+      <p><strong>Auto</strong> = self, <strong>Trophos</strong> = nourishment. Plants, algae, and some bacteria <em>make their own food</em> using sunlight. This process is called <strong>Photosynthesis</strong>.</p>
+
+      <div class="highlight green">
+        <strong>📖 Photosynthesis Equation:</strong>
+      </div>
+      <div class="photo-equation">
+        <div class="eq-box">💧 6H₂O<br><small>Water</small></div>
+        <div class="eq-plus">+</div>
+        <div class="eq-box">💨 6CO₂<br><small>Carbon dioxide</small></div>
+        <div class="eq-plus">+</div>
+        <div class="eq-box">☀️ Light energy</div>
+        <div class="eq-arrow">⟶</div>
+        <div class="eq-box" style="border-color:var(--accent4); background:rgba(255,204,2,0.1)">🍬 C₆H₁₂O₆<br><small>Glucose</small></div>
+        <div class="eq-plus">+</div>
+        <div class="eq-box" style="border-color:var(--accent1); background:rgba(0,229,255,0.1)">💨 6O₂<br><small>Oxygen (released!)</small></div>
+      </div>
+    </div>
+
+    <!-- PHOTOSYNTHESIS SIMULATION -->
+    <div class="photo-sim">
+      <h3 style="color: var(--accent2); margin-bottom:16px;">🔬 Photosynthesis Simulator</h3>
+      <p style="font-size:0.85rem; color:#8aaa90; margin-bottom:16px;">Adjust the sliders to see how different factors affect photosynthesis rate!</p>
+
+      <!-- Animated leaf -->
+      <svg class="leaf-svg" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+        <!-- Sun -->
+        <circle id="simSun" cx="50" cy="40" r="28" fill="#ffcc02" class="sun-beam"/>
+        <g class="sun-beam">
+          <line x1="50" y1="5" x2="50" y2="0" stroke="#ffcc02" stroke-width="3" stroke-linecap="round"/>
+          <line x1="50" y1="75" x2="50" y2="80" stroke="#ffcc02" stroke-width="3" stroke-linecap="round"/>
+          <line x1="15" y1="40" x2="10" y2="40" stroke="#ffcc02" stroke-width="3" stroke-linecap="round"/>
+          <line x1="85" y1="40" x2="90" y2="40" stroke="#ffcc02" stroke-width="3" stroke-linecap="round"/>
+          <line x1="25" y1="15" x2="21" y2="11" stroke="#ffcc02" stroke-width="3" stroke-linecap="round"/>
+          <line x1="75" y1="15" x2="79" y2="11" stroke="#ffcc02" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <!-- Light beams -->
+        <line x1="75" y1="55" x2="170" y2="105" stroke="#ffcc02" stroke-width="2" stroke-dasharray="8,4" opacity="0.5" class="sun-beam"/>
+        <line x1="68" y1="65" x2="155" y2="120" stroke="#ffcc02" stroke-width="2" stroke-dasharray="8,4" opacity="0.4" class="sun-beam"/>
+        <!-- Leaf -->
+        <path d="M160,180 Q140,100 200,60 Q280,20 320,70 Q360,120 300,170 Q240,200 160,180Z" fill="#2d7a3a" stroke="#1a5a28" stroke-width="2"/>
+        <path d="M240,115 Q220,140 180,170" stroke="#1a5a28" stroke-width="2" fill="none"/>
+        <path d="M240,115 Q260,140 290,165" stroke="#1a5a28" stroke-width="2" fill="none"/>
+        <path d="M240,115 Q240,150 240,180" stroke="#1a5a28" stroke-width="2" fill="none"/>
+        <!-- CO2 arrows coming IN -->
+        <text x="330" y="95" fill="#ff9944" font-size="11" font-weight="bold">CO₂ ↙</text>
+        <text x="335" y="115" fill="#5599ff" font-size="11" font-weight="bold">H₂O ↙</text>
+        <!-- O2 bubbles coming OUT -->
+        <circle id="b1" cx="155" cy="120" r="8" fill="none" stroke="#00e5ff" stroke-width="2" class="bubble" style="animation-delay:0s"/>
+        <text x="152" y="124" fill="#00e5ff" font-size="9">O₂</text>
+        <circle id="b2" cx="135" cy="95" r="6" fill="none" stroke="#00e5ff" stroke-width="2" class="bubble" style="animation-delay:0.8s"/>
+        <text x="132" y="99" fill="#00e5ff" font-size="7">O₂</text>
+        <circle id="b3" cx="145" cy="148" r="10" fill="none" stroke="#00e5ff" stroke-width="2" class="bubble" style="animation-delay:1.5s"/>
+        <text x="140" y="152" fill="#00e5ff" font-size="9">O₂</text>
+        <!-- Glucose label -->
+        <rect x="170" y="135" width="80" height="24" rx="8" fill="rgba(255,204,2,0.15)" stroke="#ffcc02" stroke-width="1.5"/>
+        <text x="210" y="151" fill="#ffcc02" font-size="11" font-weight="bold" text-anchor="middle">Glucose ✨</text>
+      </svg>
+
+      <div class="sim-controls">
+        <div class="sim-control">
+          <label>☀️ Light Intensity: <span id="lightVal">50</span>%</label>
+          <input type="range" id="lightSlider" min="0" max="100" value="50" oninput="updatePhotoSim()">
+        </div>
+        <div class="sim-control">
+          <label>💨 CO₂ Concentration: <span id="co2Val">50</span>%</label>
+          <input type="range" id="co2Slider" min="0" max="100" value="50" oninput="updatePhotoSim()">
+        </div>
+        <div class="sim-control">
+          <label>🌡️ Temperature: <span id="tempVal">25</span>°C</label>
+          <input type="range" id="tempSlider" min="0" max="50" value="25" oninput="updatePhotoSim()">
+        </div>
+      </div>
+
+      <div class="sim-output">
+        <div style="font-weight:800; font-size:0.9rem; color:var(--muted);">Photosynthesis Rate</div>
+        <div class="rate-bar-wrap">
+          <div class="rate-bar" id="rateBar" style="width:50%"></div>
+        </div>
+        <div id="rateTip" style="margin-top:10px; font-size:0.85rem; color:var(--accent2); font-weight:700;"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <h3>🔬 Where does photosynthesis happen?</h3>
+      <p>Inside the cells of green leaves, there are tiny green structures called <strong class="tooltip" data-tip="Plural: Chloroplasts. These are the 'solar panels' of plant cells!">Chloroplast</strong>. They contain a green pigment called <strong>Chlorophyll</strong> which captures sunlight.</p>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap:12px; margin-top:16px;">
+        <div class="card2" style="text-align:center;">
+          <div style="font-size:2rem">🔆</div>
+          <strong style="font-size:0.85rem">Light Reactions</strong>
+          <p style="font-size:0.8rem; color:var(--muted); margin:4px 0 0">Water → O₂ + Energy (ATP)</p>
+        </div>
+        <div class="card2" style="text-align:center;">
+          <div style="font-size:2rem">⚡</div>
+          <strong style="font-size:0.85rem">Dark Reactions</strong>
+          <p style="font-size:0.8rem; color:var(--muted); margin:4px 0 0">CO₂ → Glucose using ATP</p>
+        </div>
+      </div>
+
+      <div class="highlight yellow" style="margin-top:16px;">
+        <strong>🌿 Leaves are specially designed:</strong> Broad flat shape → max sunlight. Tiny pores called <strong>Stomata</strong> on the underside → let CO₂ in and O₂ out. Waxy coating (cuticle) → prevents water loss.
+      </div>
+    </div>
+  </div>
+
+  <!-- HETEROTROPHIC TAB -->
+  <div class="tab-panel" id="nutrition-heterotrophic">
+    <div class="card">
+      <h3>🍎 Heterotrophic Nutrition — Getting Food from Others!</h3>
+      <p><strong>Hetero</strong> = other, <strong>Trophos</strong> = nourishment. Animals (including you!) <em>cannot make their own food</em>. They have to eat other organisms. This is heterotrophic nutrition.</p>
+      <p>In humans, food goes through the <strong>Alimentary Canal</strong> (digestive system) — a long tube from mouth to anus where food is broken down step by step.</p>
+    </div>
+
+    <h3 style="margin: 16px 0 8px;">🫀 Human Digestive System — Click each organ to learn!</h3>
+    <p style="font-size:0.85rem; color:var(--muted);">👆 Click on any organ below to see what it does:</p>
+
+    <div class="card" style="padding:16px;">
+      <div class="dig-path">
+        <div class="dig-organ" onclick="toggleOrgan('mouth')">
+          <div class="organ-icon">👄</div>
+          <div class="organ-info">
+            <h4>Mouth (Buccal Cavity)</h4>
+            <p>Digestion begins here! Mechanical + chemical</p>
+          </div>
+        </div>
+        <div class="dig-detail" id="organ-mouth">
+          <strong>🔬 What happens in the Mouth?</strong><br>
+          • Teeth <strong>mechanically</strong> break food into smaller pieces (chewing = mastication)<br>
+          • Saliva (from salivary glands) mixes with food<br>
+          • Saliva contains <strong>Salivary Amylase</strong> enzyme which starts breaking starch → maltose (sugar)<br>
+          • Tongue shapes food into a ball called a <strong>Bolus</strong><br>
+          • The bolus is swallowed and goes down the <strong>oesophagus</strong> by a wave-like muscle movement called <strong>Peristalsis</strong>.
+        </div>
+
+        <div class="dig-organ" onclick="toggleOrgan('stomach')">
+          <div class="organ-icon">💚</div>
+          <div class="organ-info">
+            <h4>Stomach</h4>
+            <p>Acid bath! Proteins get broken down</p>
+          </div>
+        </div>
+        <div class="dig-detail" id="organ-stomach">
+          <strong>🔬 What happens in the Stomach?</strong><br>
+          • The stomach is a muscular bag that <strong>churns</strong> food<br>
+          • Gastric glands in the stomach wall secrete <strong>Gastric Juice</strong> containing:<br>
+          &nbsp;&nbsp;— <strong>HCl (Hydrochloric Acid)</strong>: kills bacteria, activates enzymes<br>
+          &nbsp;&nbsp;— <strong>Pepsin</strong>: enzyme that breaks proteins → peptides<br>
+          &nbsp;&nbsp;— <strong>Mucus</strong>: protects the stomach lining from HCl<br>
+          • Food becomes a semi-liquid called <strong>Chyme</strong><br>
+          • Chyme slowly passes into the small intestine
+        </div>
+
+        <div class="dig-organ" onclick="toggleOrgan('si')">
+          <div class="organ-icon">🌀</div>
+          <div class="organ-info">
+            <h4>Small Intestine</h4>
+            <p>The MAIN digestion + absorption zone (6-7m long!)</p>
+          </div>
+        </div>
+        <div class="dig-detail" id="organ-si">
+          <strong>🔬 What happens in the Small Intestine?</strong><br>
+          • Longest part of digestive system (~6-7 metres!)<br>
+          • Receives secretions from:<br>
+          &nbsp;&nbsp;— <strong>Liver</strong>: produces Bile juice (stored in Gall Bladder) which emulsifies fats (breaks large fat globules into smaller droplets)<br>
+          &nbsp;&nbsp;— <strong>Pancreas</strong>: produces Pancreatic juice containing: Amylase (starch→sugar), Trypsin (proteins→amino acids), Lipase (fats→fatty acids)<br>
+          &nbsp;&nbsp;— <strong>Intestinal glands</strong>: finish off the digestion<br>
+          • The inner wall has millions of tiny finger-like projections called <strong>Villi</strong> that massively increase surface area for absorption<br>
+          • Digested food (glucose, amino acids, fatty acids) is <strong>absorbed</strong> into the blood here!
+        </div>
+
+        <div class="dig-organ" onclick="toggleOrgan('li')">
+          <div class="organ-icon">🟤</div>
+          <div class="organ-info">
+            <h4>Large Intestine</h4>
+            <p>Water absorption, waste compaction</p>
+          </div>
+        </div>
+        <div class="dig-detail" id="organ-li">
+          <strong>🔬 What happens in the Large Intestine?</strong><br>
+          • ~1.5 metres long<br>
+          • Absorbs <strong>water and salts</strong> from undigested food<br>
+          • Remaining waste is compacted into <strong>faeces</strong><br>
+          • Faeces stored in <strong>rectum</strong> until eliminated through the <strong>anus</strong><br>
+          • Contains billions of bacteria that help with digestion!
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight yellow" style="margin-top:16px;">
+      <strong>⚡ Quick Recap:</strong> Mouth (starch) → Stomach (proteins, acidic) → Small Intestine (fats, proteins, carbs — FULL digestion + absorption) → Large Intestine (water absorption) → Anus (elimination)
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:32px;">
+    <button class="btn btn-primary" onclick="showSection('respiration')">Next: Respiration →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     3. RESPIRATION
+══════════════════════════════ -->
+<div class="section" id="respiration">
+  <span class="badge" style="background: rgba(255,107,107,0.2); color: var(--accent3);">Section 3</span>
+  <h2>💨 Respiration</h2>
+
+  <div class="card">
+    <div class="highlight red">
+      <strong>⚠️ Common Mistake!</strong> Respiration ≠ Breathing! <br>
+      <strong>Breathing</strong> = physical act of inhaling/exhaling air (movements of lungs)<br>
+      <strong>Respiration</strong> = chemical process inside cells that releases energy from glucose
+    </div>
+    <p><strong>Respiration</strong> is the process by which organisms break down glucose to release energy (in the form of ATP).</p>
+  </div>
+
+  <!-- BREATHING SIM -->
+  <div class="card">
+    <h3>🫁 Breathing Animation</h3>
+    <div class="lungs-anim">
+      <div>
+        <div class="lung left"></div>
+        <div class="breath-label">Left Lung</div>
+      </div>
+      <div style="display:flex; flex-direction:column; justify-content:center; align-items:center; gap:8px;">
+        <div id="breathText" class="breath-phase">Inhaling...</div>
+        <div style="font-size:0.75rem; color:var(--muted);">Auto-animating</div>
+      </div>
+      <div>
+        <div class="lung right"></div>
+        <div class="breath-label">Right Lung</div>
+      </div>
+    </div>
+    <p style="text-align:center; font-size:0.85rem; color:var(--muted);">During inhalation, diaphragm contracts and moves down → thoracic cavity expands → lungs fill with air. During exhalation, diaphragm relaxes → cavity shrinks → air pushed out.</p>
+  </div>
+
+  <h3 style="margin: 24px 0 12px;">Two Types of Respiration</h3>
+  <div class="resp-compare">
+    <div class="resp-card resp-aerobic">
+      <h3 style="color: var(--accent2);">✅ Aerobic Respiration</h3>
+      <p style="font-size:0.85rem; margin-bottom:12px;">Happens <strong>with oxygen</strong>. More efficient!</p>
+      <div style="background:rgba(0,0,0,0.3); border-radius:10px; padding:12px; font-size:0.82rem; font-weight:700; margin-bottom:12px;">
+        C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + <span style="color:var(--accent4)">Energy (38 ATP)</span>
+      </div>
+      <p style="font-size:0.82rem; color:#aaa;">• Happens in mitochondria<br>• Produces lots of energy<br>• By-products: CO₂ + water<br>• Happens in most cells</p>
+    </div>
+    <div class="resp-card resp-anaerobic">
+      <h3 style="color: var(--accent3);">⚡ Anaerobic Respiration</h3>
+      <p style="font-size:0.85rem; margin-bottom:12px;">Happens <strong>without oxygen</strong>. Less efficient!</p>
+      <div style="background:rgba(0,0,0,0.3); border-radius:10px; padding:12px; font-size:0.82rem; font-weight:700; margin-bottom:12px;">
+        C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ + <span style="color:var(--accent4)">Energy (2 ATP)</span>
+      </div>
+      <p style="font-size:0.82rem; color:#aaa;">• In yeast: glucose → ethanol + CO₂<br>• In muscles: glucose → lactic acid<br>• Produces less energy<br>• Causes muscle cramps!</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top: 20px;">
+    <h3>😫 Why do muscles cramp after exercise?</h3>
+    <p>When you exercise intensely, your muscles need more energy than oxygen can provide fast enough. So your muscle cells switch to <strong>anaerobic respiration</strong> and produce <strong>lactic acid</strong> as a by-product. This lactic acid build-up causes the burning sensation and cramps you feel!</p>
+    <div class="highlight red">
+      <strong>Glucose → Lactic acid + Energy</strong> (anaerobic, in human muscles)<br>
+      After rest, the lactic acid is slowly broken down when sufficient oxygen becomes available again.
+    </div>
+  </div>
+
+  <!-- RESPIRATORY PATHWAY IN HUMANS -->
+  <div class="card" style="margin-top: 20px;">
+    <h3>🌬️ The Human Respiratory System</h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px;">
+      <div class="card2" style="flex:1; min-width:150px; text-align:center;">
+        <div style="font-size:1.6rem">👃</div>
+        <strong style="font-size:0.85rem">Nose/Mouth</strong>
+        <p style="font-size:0.78rem; color:var(--muted); margin:4px 0 0">Air enters, gets filtered, warmed, moistened</p>
+      </div>
+      <div style="display:flex; align-items:center; color:var(--muted)">→</div>
+      <div class="card2" style="flex:1; min-width:150px; text-align:center;">
+        <div style="font-size:1.6rem">🔵</div>
+        <strong style="font-size:0.85rem">Trachea & Bronchi</strong>
+        <p style="font-size:0.78rem; color:var(--muted); margin:4px 0 0">Airways into lungs; lined with cilia</p>
+      </div>
+      <div style="display:flex; align-items:center; color:var(--muted)">→</div>
+      <div class="card2" style="flex:1; min-width:150px; text-align:center;">
+        <div style="font-size:1.6rem">🫧</div>
+        <strong style="font-size:0.85rem">Alveoli</strong>
+        <p style="font-size:0.78rem; color:var(--muted); margin:4px 0 0">Tiny air sacs; O₂ → blood, CO₂ → air</p>
+      </div>
+    </div>
+    <div class="highlight" style="margin-top:16px;">
+      <strong>🫧 Alveoli are amazing!</strong> Each lung has ~150 million alveoli. If you spread them all out flat, the total surface area would be <strong>about the size of a tennis court!</strong> This massive surface area allows rapid gas exchange.
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:32px;">
+    <button class="btn btn-primary" onclick="showSection('transport')">Next: Transportation →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     4. TRANSPORT
+══════════════════════════════ -->
+<div class="section" id="transport">
+  <span class="badge" style="background: rgba(0,229,255,0.2); color: var(--accent1);">Section 4</span>
+  <h2>❤️ Transportation</h2>
+  <p>Once nutrients and oxygen are available, they need to be delivered to <em>every single cell</em> in the body. That's the job of the transport system!</p>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('transport', 'human')">🫀 In Humans</button>
+    <button class="tab-btn" onclick="switchTab('transport', 'plants')">🌿 In Plants</button>
+  </div>
+
+  <!-- HUMAN TRANSPORT -->
+  <div class="tab-panel active" id="transport-human">
+    <div class="card">
+      <h3>🫀 The Human Circulatory System</h3>
+      <p>The human circulatory system is a <strong>closed, double circulation</strong> system. Blood travels in two loops:</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:12px 0;">
+        <div class="card2" style="border-left:4px solid var(--accent3);">
+          <strong style="color:var(--accent3)">Pulmonary Circulation</strong>
+          <p style="font-size:0.82rem; margin:4px 0 0;">Heart → Lungs → Heart<br><small style="color:var(--muted)">Gets oxygen, loses CO₂</small></p>
+        </div>
+        <div class="card2" style="border-left:4px solid var(--accent1);">
+          <strong style="color:var(--accent1)">Systemic Circulation</strong>
+          <p style="font-size:0.82rem; margin:4px 0 0;">Heart → Body → Heart<br><small style="color:var(--muted)">Delivers O₂, picks up CO₂</small></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- HEART ANIMATION -->
+    <div class="card">
+      <h3>💓 The Heart — Your Body's Pump</h3>
+      <div class="heart-container">
+        <svg class="heart-svg" width="280" height="260" viewBox="0 0 280 260">
+          <!-- Heart outline -->
+          <path d="M140,220 Q60,160 40,100 Q20,40 80,30 Q110,25 140,60 Q170,25 200,30 Q260,40 240,100 Q220,160 140,220Z"
+                fill="none" stroke="#ff6b6b" stroke-width="3" opacity="0.4"/>
+          <!-- Right Atrium -->
+          <rect x="85" y="60" width="65" height="55" rx="12" fill="#c0392b" stroke="#ff6b6b" stroke-width="2"/>
+          <text x="117" y="82" fill="white" font-size="8" font-weight="bold" text-anchor="middle">Right</text>
+          <text x="117" y="93" fill="white" font-size="8" font-weight="bold" text-anchor="middle">Atrium</text>
+          <text x="117" y="104" fill="#ffcccc" font-size="7" text-anchor="middle">Deoxygenated</text>
+          <!-- Left Atrium -->
+          <rect x="155" y="60" width="65" height="55" rx="12" fill="#e74c3c" stroke="#ff9999" stroke-width="2"/>
+          <text x="187" y="82" fill="white" font-size="8" font-weight="bold" text-anchor="middle">Left</text>
+          <text x="187" y="93" fill="white" font-size="8" font-weight="bold" text-anchor="middle">Atrium</text>
+          <text x="187" y="104" fill="#ffcccc" font-size="7" text-anchor="middle">Oxygenated</text>
+          <!-- Right Ventricle -->
+          <path d="M75,130 L150,130 L145,200 Q110,215 80,195 Z" fill="#962a1f" stroke="#ff6b6b" stroke-width="2"/>
+          <text x="112" y="165" fill="white" font-size="8" font-weight="bold" text-anchor="middle">Right</text>
+          <text x="112" y="176" fill="white" font-size="8" font-weight="bold" text-anchor="middle">Ventricle</text>
+          <!-- Left Ventricle -->
+          <path d="M153,130 L228,130 L220,190 Q190,215 160,200 Z" fill="#c0392b" stroke="#ff9999" stroke-width="2"/>
+          <text x="188" y="165" fill="white" font-size="8" font-weight="bold" text-anchor="middle">Left</text>
+          <text x="188" y="176" fill="white" font-size="8" font-weight="bold" text-anchor="middle">Ventricle</text>
+          <!-- Septum -->
+          <line x1="150" y1="60" x2="153" y2="210" stroke="#fff" stroke-width="2.5" opacity="0.3"/>
+          <!-- Valves indicator -->
+          <text x="140" y="48" fill="#ffcc02" font-size="9" text-anchor="middle" font-weight="bold">↓ Blood In</text>
+          <!-- Arrows out -->
+          <text x="90" y="230" fill="#6688ff" font-size="9" font-weight="bold">→ To Lungs</text>
+          <text x="172" y="230" fill="#ff6b6b" font-size="9" font-weight="bold">→ To Body</text>
+          <!-- Labels -->
+          <text x="50" y="40" fill="#6688ff" font-size="9">From</text>
+          <text x="42" y="51" fill="#6688ff" font-size="9">Body</text>
+          <text x="210" y="40" fill="#ff9999" font-size="9">From</text>
+          <text x="208" y="51" fill="#ff9999" font-size="9">Lungs</text>
+        </svg>
+      </div>
+      <div class="highlight red">
+        <strong>❤️ The Heart has 4 chambers:</strong><br>
+        <strong>Right side</strong> = deoxygenated blood (blue). Pumps to lungs to get O₂.<br>
+        <strong>Left side</strong> = oxygenated blood (red). Pumps to the whole body.<br>
+        The <strong>septum</strong> (wall) prevents mixing. This is called <strong>double circulation</strong>.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🩸 Blood — What's in it?</h3>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap:12px; margin:12px 0;">
+        <div class="card2" style="text-align:center;">
+          <div style="font-size:1.8rem">🔴</div>
+          <strong style="font-size:0.85rem">Red Blood Cells</strong>
+          <p style="font-size:0.78rem; color:var(--muted); margin:4px 0 0">Carry O₂ using Haemoglobin. No nucleus!</p>
+        </div>
+        <div class="card2" style="text-align:center;">
+          <div style="font-size:1.8rem">⚪</div>
+          <strong style="font-size:0.85rem">White Blood Cells</strong>
+          <p style="font-size:0.78rem; color:var(--muted); margin:4px 0 0">Fight infections & diseases (immune cells)</p>
+        </div>
+        <div class="card2" style="text-align:center;">
+          <div style="font-size:1.8rem">🟡</div>
+          <strong style="font-size:0.85rem">Platelets</strong>
+          <p style="font-size:0.78rem; color:var(--muted); margin:4px 0 0">Help clot blood to stop bleeding</p>
+        </div>
+        <div class="card2" style="text-align:center;">
+          <div style="font-size:1.8rem">💛</div>
+          <strong style="font-size:0.85rem">Plasma</strong>
+          <p style="font-size:0.78rem; color:var(--muted); margin:4px 0 0">Liquid part (55%). Carries nutrients, hormones</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🔵 Types of Blood Vessels</h3>
+      <div style="overflow-x:auto;">
+        <table style="width:100%; border-collapse:collapse; font-size:0.85rem;">
+          <tr style="background:rgba(255,255,255,0.05);">
+            <th style="padding:10px; text-align:left; border-bottom:2px solid var(--border); color:var(--accent1)">Vessel</th>
+            <th style="padding:10px; border-bottom:2px solid var(--border); color:var(--accent1)">Direction</th>
+            <th style="padding:10px; border-bottom:2px solid var(--border); color:var(--accent1)">Blood type</th>
+            <th style="padding:10px; border-bottom:2px solid var(--border); color:var(--accent1)">Wall</th>
+          </tr>
+          <tr>
+            <td style="padding:10px; border-bottom:1px solid var(--border)"><strong>Artery</strong></td>
+            <td style="padding:10px; border-bottom:1px solid var(--border)">Away from heart</td>
+            <td style="padding:10px; border-bottom:1px solid var(--border)">Oxygenated (mostly)</td>
+            <td style="padding:10px; border-bottom:1px solid var(--border)">Thick, muscular</td>
+          </tr>
+          <tr style="background:rgba(255,255,255,0.02);">
+            <td style="padding:10px; border-bottom:1px solid var(--border)"><strong>Vein</strong></td>
+            <td style="padding:10px; border-bottom:1px solid var(--border)">Towards heart</td>
+            <td style="padding:10px; border-bottom:1px solid var(--border)">Deoxygenated (mostly)</td>
+            <td style="padding:10px; border-bottom:1px solid var(--border)">Thin, has valves</td>
+          </tr>
+          <tr>
+            <td style="padding:10px"><strong>Capillary</strong></td>
+            <td style="padding:10px">Connects artery to vein</td>
+            <td style="padding:10px">Mixed</td>
+            <td style="padding:10px">1 cell thick! Gas exchange here</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLANTS TRANSPORT -->
+  <div class="tab-panel" id="transport-plants">
+    <div class="card">
+      <h3>🌿 Transport in Plants — Two Highways!</h3>
+      <p>Plants also need to transport water, minerals, and food. They have two separate systems for this:</p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:12px 0;">
+      <div class="card" style="border-top:4px solid #5599ff;">
+        <div style="font-size:2rem; margin-bottom:8px;">💧</div>
+        <h3 style="color:#5599ff">Xylem</h3>
+        <p style="font-size:0.85rem;">Transports <strong>water and minerals</strong> from roots → stem → leaves</p>
+        <div class="highlight" style="margin-top:12px; border-color:#5599ff; background:rgba(85,153,255,0.06);">
+          <strong>Direction:</strong> Upward only (unidirectional)<br>
+          <strong>Driven by:</strong> Transpiration pull (water evaporates from leaves, creating suction) + root pressure<br>
+          <strong>Structure:</strong> Dead cells! (No cytoplasm — just hollow tubes)
+        </div>
+      </div>
+      <div class="card" style="border-top:4px solid var(--accent2);">
+        <div style="font-size:2rem; margin-bottom:8px;">🍬</div>
+        <h3 style="color:var(--accent2)">Phloem</h3>
+        <p style="font-size:0.85rem;">Transports <strong>food (sugars/glucose)</strong> from leaves → all parts of plant</p>
+        <div class="highlight green" style="margin-top:12px;">
+          <strong>Direction:</strong> Both up and down (bidirectional)<br>
+          <strong>Driven by:</strong> Active transport (uses energy!)<br>
+          <strong>Structure:</strong> Living cells called Sieve tubes + companion cells
+        </div>
+      </div>
+    </div>
+
+    <!-- PLANT DIAGRAM -->
+    <div class="card">
+      <div class="plant-svg-wrap">
+        <svg width="300" height="380" viewBox="0 0 300 380">
+          <!-- Ground -->
+          <rect x="0" y="300" width="300" height="80" fill="#1a0e08" rx="0"/>
+          <!-- Stem -->
+          <rect x="137" y="80" width="26" height="222" fill="#2d5a1e" rx="4"/>
+          <!-- Xylem (blue stream going up) -->
+          <rect x="139" y="82" width="8" height="218" fill="#1a4488" rx="4" opacity="0.8"/>
+          <text x="100" y="190" fill="#5599ff" font-size="10" font-weight="bold" transform="rotate(-90,100,190)">Xylem (Water ↑)</text>
+          <!-- Phloem (green stream going down) -->
+          <rect x="153" y="82" width="8" height="218" fill="#1a6622" rx="4" opacity="0.8"/>
+          <text x="210" y="165" fill="#69ff47" font-size="10" font-weight="bold" transform="rotate(90,210,165)">Phloem (Sugar ↕)</text>
+          <!-- Leaves -->
+          <ellipse cx="100" cy="130" rx="50" ry="25" fill="#3a8a24" transform="rotate(-30,100,130)"/>
+          <ellipse cx="200" cy="105" rx="50" ry="25" fill="#4aaa2e" transform="rotate(30,200,105)"/>
+          <ellipse cx="150" cy="78" rx="35" ry="18" fill="#5acc3a"/>
+          <!-- Roots -->
+          <path d="M150,300 Q120,330 100,360" stroke="#8B4513" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M150,300 Q155,335 155,370" stroke="#8B4513" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M150,300 Q175,330 195,355" stroke="#8B4513" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M100,360 Q85,375 75,370" stroke="#8B4513" stroke-width="3" fill="none"/>
+          <path d="M195,355 Q210,368 220,362" stroke="#8B4513" stroke-width="3" fill="none"/>
+          <!-- Water droplets in roots -->
+          <text x="55" y="345" fill="#5599ff" font-size="16">💧</text>
+          <text x="210" y="340" fill="#5599ff" font-size="16">💧</text>
+          <!-- Labels -->
+          <text x="10" y="75" fill="#ffcc02" font-size="10" font-weight="bold">Stomata (CO₂ in,</text>
+          <text x="12" y="87" fill="#ffcc02" font-size="10" font-weight="bold">H₂O + O₂ out)</text>
+          <text x="5" y="310" fill="#aaa" font-size="10">Roots absorb</text>
+          <text x="5" y="322" fill="#aaa" font-size="10">water + minerals</text>
+        </svg>
+      </div>
+      <div class="highlight yellow" style="margin-top:0;">
+        <strong>🌿 Transpiration:</strong> Water evaporates from leaves through stomata. This creates a "pull" that draws water up through the xylem from roots. It's like sucking water through a straw!
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:32px;">
+    <button class="btn btn-primary" onclick="showSection('excretion')">Next: Excretion →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     5. EXCRETION
+══════════════════════════════ -->
+<div class="section" id="excretion">
+  <span class="badge" style="background: rgba(191,127,255,0.2); color: var(--accent5);">Section 5</span>
+  <h2>🫘 Excretion</h2>
+
+  <div class="card">
+    <div class="highlight purple">
+      <strong>📖 Definition:</strong> Excretion is the process by which organisms remove <em>harmful metabolic waste products</em> from their body.
+    </div>
+    <p>When cells carry out chemical reactions (metabolism), they produce waste products that are <strong>toxic</strong> if they build up. These must be removed!</p>
+    <p>Main waste products in humans: <span class="tag" style="background:rgba(191,127,255,0.15); color:var(--accent5)">CO₂</span> <span class="tag" style="background:rgba(191,127,255,0.15); color:var(--accent5)">Urea</span> <span class="tag" style="background:rgba(191,127,255,0.15); color:var(--accent5)">Water</span> <span class="tag" style="background:rgba(191,127,255,0.15); color:var(--accent5)">Salts</span></p>
+  </div>
+
+  <!-- KIDNEY DIAGRAM -->
+  <div class="kidney-sim">
+    <h3 style="color: var(--accent5); margin-bottom: 16px;">🫘 The Kidney — Your Body's Filter!</h3>
+    <div style="display:flex; align-items:flex-start; gap:20px; flex-wrap:wrap;">
+      <svg width="180" height="220" viewBox="0 0 180 220" style="flex-shrink:0;">
+        <!-- Kidney shape -->
+        <path d="M90,20 Q140,15 155,60 Q165,90 155,130 Q145,170 110,195 Q85,205 65,195 Q30,180 25,140 Q15,100 25,65 Q40,25 90,20Z" fill="#6a2c5a" stroke="#bf7fff" stroke-width="2"/>
+        <!-- Cortex -->
+        <path d="M90,35 Q130,32 142,68 Q150,93 142,128 Q133,160 108,180 Q86,190 68,180 Q43,167 38,134 Q30,100 38,70 Q52,38 90,35Z" fill="#8a3c7a" stroke="none"/>
+        <!-- Medulla -->
+        <path d="M90,55 Q118,52 126,78 Q132,97 126,122 Q118,142 100,155 Q83,163 68,152 Q52,140 48,116 Q43,93 48,74 Q60,55 90,55Z" fill="#4a1c4a" stroke="none"/>
+        <!-- Renal Pelvis -->
+        <path d="M90,80 Q100,78 105,95 Q108,108 100,120 Q92,128 82,120 Q74,108 76,95 Q80,80 90,80Z" fill="#6a2c5a"/>
+        <!-- Ureter -->
+        <line x1="90" y1="120" x2="90" y2="210" stroke="#bf7fff" stroke-width="4" stroke-dasharray="6,3"/>
+        <text x="97" y="175" fill="#bf7fff" font-size="9">Ureter</text>
+        <!-- Labels -->
+        <text x="120" y="72" fill="#f0a0f0" font-size="9">Cortex</text>
+        <text x="115" y="105" fill="#d080d0" font-size="9">Medulla</text>
+        <text x="64" y="103" fill="#a060a0" font-size="8">Renal</text>
+        <text x="62" y="112" fill="#a060a0" font-size="8">Pelvis</text>
+        <!-- Blood vessels -->
+        <path d="M-5,95 Q15,88 38,90" stroke="#ff6b6b" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M-5,110 Q15,115 38,112" stroke="#6688ff" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <text x="-2" y="84" fill="#ff6b6b" font-size="8">Renal</text>
+        <text x="-2" y="93" fill="#ff6b6b" font-size="8">Artery</text>
+        <text x="-2" y="126" fill="#6688ff" font-size="8">Renal</text>
+        <text x="-2" y="135" fill="#6688ff" font-size="8">Vein</text>
+      </svg>
+
+      <div style="flex:1; min-width:200px;">
+        <h4 style="color:var(--accent5); margin-bottom:8px;">How does the kidney work?</h4>
+        <p style="font-size:0.85rem;">Each kidney contains about <strong>1 million tiny filtering units</strong> called <strong>Nephrons</strong>!</p>
+        <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
+          <div class="card2" style="border-left:3px solid var(--accent5); padding:10px;">
+            <strong style="font-size:0.82rem; color:var(--accent5)">Step 1: Filtration</strong>
+            <p style="font-size:0.78rem; margin:4px 0 0; color:var(--muted)">Blood is filtered under pressure in the glomerulus. Water, urea, glucose, salts pass into Bowman's capsule.</p>
+          </div>
+          <div class="card2" style="border-left:3px solid var(--accent4); padding:10px;">
+            <strong style="font-size:0.82rem; color:var(--accent4)">Step 2: Selective Reabsorption</strong>
+            <p style="font-size:0.78rem; margin:4px 0 0; color:var(--muted)">Useful substances (glucose, amino acids, water, salts) are reabsorbed back into the blood as filtrate moves through the tubule.</p>
+          </div>
+          <div class="card2" style="border-left:3px solid var(--accent2); padding:10px;">
+            <strong style="font-size:0.82rem; color:var(--accent2)">Step 3: Urine Formation</strong>
+            <p style="font-size:0.78rem; margin:4px 0 0; color:var(--muted)">Remaining liquid (water + urea + excess salts) = <strong>Urine</strong>. Collected in renal pelvis → ureter → urinary bladder → urethra.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px;">
+    <h3>💊 Dialysis — When Kidneys Fail</h3>
+    <p>If kidneys fail, blood cannot be filtered. A machine called a <strong>Dialysis Machine</strong> (artificial kidney) performs filtration outside the body. Blood is taken out, filtered through a membrane, and returned to the body. Patients may need this 3× per week!</p>
+  </div>
+
+  <div class="card" style="margin-top:20px;">
+    <h3>🌿 Excretion in Plants</h3>
+    <p>Plants also produce waste, but they don't have a dedicated excretory system like animals. Here's how plants deal with waste:</p>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap:12px; margin-top:12px;">
+      <div class="card2">
+        <strong>💨 CO₂ & O₂</strong>
+        <p style="font-size:0.82rem; color:var(--muted); margin:4px 0 0">Released through stomata and lenticels</p>
+      </div>
+      <div class="card2">
+        <strong>💧 Water</strong>
+        <p style="font-size:0.82rem; color:var(--muted); margin:4px 0 0">Lost through transpiration via stomata</p>
+      </div>
+      <div class="card2">
+        <strong>🍂 Waste in leaves</strong>
+        <p style="font-size:0.82rem; color:var(--muted); margin:4px 0 0">Stored in old leaves → shed (autumn!)</p>
+      </div>
+      <div class="card2">
+        <strong>🌳 Bark & Gums</strong>
+        <p style="font-size:0.82rem; color:var(--muted); margin:4px 0 0">Some waste stored in bark, resins, gums</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:32px;">
+    <button class="btn btn-primary" onclick="showSection('quiz')">🎯 Take the Quiz! →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     QUIZ
+══════════════════════════════ -->
+<div class="section" id="quiz">
+  <span class="badge" style="background: rgba(255,204,2,0.2); color: var(--accent4);">Quiz Time!</span>
+  <h2>🎯 Test Your Knowledge</h2>
+  <p style="color:var(--muted); margin-bottom:24px;">10 questions covering all topics. Click an option to answer. Good luck! 🍀</p>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar" id="quizProgress" style="width:0%"></div>
+  </div>
+  <div id="quizScore" style="text-align:right; font-size:0.85rem; color:var(--muted); margin-bottom:16px;">Score: <span id="scoreDisplay">0</span>/10</div>
+
+  <div id="quizContainer"></div>
+  <div class="score-box" id="scoreFinal">
+    <div id="scoreFinalNum" class="score-num" style="color:var(--accent4)"></div>
+    <div style="font-size:1.1rem; margin:8px 0;">out of 10</div>
+    <div id="scoreMsg" style="font-size:1.3rem; font-weight:800; margin:16px 0;"></div>
+    <button class="btn btn-green" onclick="resetQuiz()" style="margin-top:12px;">🔄 Try Again</button>
+    <button class="btn btn-outline" onclick="showSection('intro')" style="margin-top:12px; margin-left:8px;">📚 Review Notes</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════
+// NAVIGATION
+// ═══════════════════════════
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => {
+    if (b.textContent.includes(getSectionLabel(id))) b.classList.add('active');
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function getSectionLabel(id) {
+  const map = { hero:'🏠', intro:'What is Life', nutrition:'Nutrition', respiration:'Respiration', transport:'Transport', excretion:'Excretion', quiz:'Quiz' };
+  return map[id] || '';
+}
+
+// ═══════════════════════════
+// TABS
+// ═══════════════════════════
+function switchTab(section, tab) {
+  const panels = document.querySelectorAll(`#${section} .tab-panel`);
+  const btns = document.querySelectorAll(`#${section} .tab-btn`);
+  panels.forEach(p => p.classList.remove('active'));
+  btns.forEach(b => b.classList.remove('active'));
+  const target = document.getElementById(`${section}-${tab}`);
+  if (target) target.classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ═══════════════════════════
+// PHOTOSYNTHESIS SIM
+// ═══════════════════════════
+function updatePhotoSim() {
+  const light = parseInt(document.getElementById('lightSlider').value);
+  const co2 = parseInt(document.getElementById('co2Slider').value);
+  const temp = parseInt(document.getElementById('tempSlider').value);
+
+  document.getElementById('lightVal').textContent = light;
+  document.getElementById('co2Val').textContent = co2;
+  document.getElementById('tempVal').textContent = temp;
+
+  // Temp factor: optimal 25-30°C
+  let tempFactor = 1;
+  if (temp < 10) tempFactor = 0.2;
+  else if (temp < 20) tempFactor = 0.6;
+  else if (temp <= 35) tempFactor = 1.0;
+  else tempFactor = Math.max(0, 1 - (temp - 35) * 0.05);
+
+  const rate = Math.min(100, (light * 0.4 + co2 * 0.4) * tempFactor);
+  document.getElementById('rateBar').style.width = rate + '%';
+
+  let tip = '';
+  if (light < 20) tip = '⚠️ Too dark! Photosynthesis rate is very low — light is the limiting factor.';
+  else if (co2 < 20) tip = '⚠️ Low CO₂! Plants can\'t fix enough carbon even with light available.';
+  else if (temp < 10) tip = '🥶 Too cold! Enzymes work very slowly at low temperatures.';
+  else if (temp > 40) tip = '🔥 Too hot! Enzymes get denatured (broken) above 40°C — rate drops!';
+  else if (rate > 75) tip = '🌿 Excellent! High photosynthesis rate — plants are making lots of glucose!';
+  else tip = `📊 Photosynthesis rate: ~${Math.round(rate)}%`;
+
+  document.getElementById('rateTip').textContent = tip;
+
+  // Animate sun size based on light intensity
+  document.getElementById('simSun').setAttribute('r', 18 + light * 0.15);
+}
+
+// Init sim
+updatePhotoSim();
+
+// ═══════════════════════════
+// DIGESTION ORGAN TOGGLE
+// ═══════════════════════════
+function toggleOrgan(id) {
+  const detail = document.getElementById('organ-' + id);
+  const organs = document.querySelectorAll('.dig-organ');
+  const details = document.querySelectorAll('.dig-detail');
+
+  details.forEach(d => { if (d !== detail) { d.classList.remove('show'); } });
+  organs.forEach(o => o.classList.remove('selected'));
+
+  detail.classList.toggle('show');
+  event.currentTarget.classList.toggle('selected');
+}
+
+// ═══════════════════════════
+// BREATHING TEXT ANIMATION
+// ═══════════════════════════
+let inhaling = true;
+setInterval(() => {
+  const el = document.getElementById('breathText');
+  if (el) {
+    inhaling = !inhaling;
+    el.textContent = inhaling ? 'Inhaling...' : 'Exhaling...';
+    el.style.color = inhaling ? 'var(--accent3)' : 'var(--accent1)';
+  }
+}, 2000);
+
+// ═══════════════════════════
+// QUIZ
+// ═══════════════════════════
+const questions = [
+  {
+    q: "Which part of the plant cell is responsible for capturing sunlight during photosynthesis?",
+    options: ["Mitochondria", "Nucleus", "Chloroplast", "Vacuole"],
+    answer: 2,
+    explanation: "Chloroplasts contain chlorophyll, the green pigment that absorbs light energy for photosynthesis!"
+  },
+  {
+    q: "What is the final product of photosynthesis that plants use as food?",
+    options: ["Starch", "Oxygen", "Carbon dioxide", "Glucose"],
+    answer: 3,
+    explanation: "Glucose (C₆H₁₂O₆) is the food made by photosynthesis. Plants may later store it as starch."
+  },
+  {
+    q: "Aerobic respiration produces how many ATP molecules from one glucose?",
+    options: ["2 ATP", "18 ATP", "38 ATP", "100 ATP"],
+    answer: 2,
+    explanation: "Aerobic respiration produces ~38 ATP — much more efficient than anaerobic (2 ATP)."
+  },
+  {
+    q: "Muscle cramps after intense exercise are caused by the build-up of:",
+    options: ["Carbon dioxide", "Lactic acid", "Uric acid", "Ethanol"],
+    answer: 1,
+    explanation: "During intense exercise, anaerobic respiration in muscles produces lactic acid, causing cramps."
+  },
+  {
+    q: "Which enzyme in saliva starts the digestion of starch?",
+    options: ["Pepsin", "Lipase", "Salivary Amylase", "Trypsin"],
+    answer: 2,
+    explanation: "Salivary Amylase in saliva begins breaking down starch → maltose right in your mouth!"
+  },
+  {
+    q: "What is the main function of villi in the small intestine?",
+    options: ["Produce digestive enzymes", "Kill bacteria", "Increase surface area for absorption", "Store bile"],
+    answer: 2,
+    explanation: "Millions of finger-like villi massively increase the surface area, allowing faster absorption of digested food."
+  },
+  {
+    q: "In plants, which tissue transports water and minerals from roots to leaves?",
+    options: ["Phloem", "Xylem", "Cambium", "Epidermis"],
+    answer: 1,
+    explanation: "Xylem transports water and minerals upward. It's made of dead hollow tubes (unidirectional transport)."
+  },
+  {
+    q: "The human heart has how many chambers?",
+    options: ["2", "3", "4", "6"],
+    answer: 2,
+    explanation: "The human heart has 4 chambers: right atrium, right ventricle, left atrium, and left ventricle."
+  },
+  {
+    q: "The basic filtering unit of the kidney is called:",
+    options: ["Alveolus", "Villi", "Nephron", "Glomerulus"],
+    answer: 2,
+    explanation: "The nephron is the functional unit of the kidney. Each kidney has ~1 million nephrons! The glomerulus is part of the nephron."
+  },
+  {
+    q: "Which life process is defined as the removal of harmful metabolic waste from the body?",
+    options: ["Respiration", "Nutrition", "Excretion", "Transportation"],
+    answer: 2,
+    explanation: "Excretion is specifically the removal of metabolic waste (like urea, CO₂). Don't confuse with defecation!"
+  }
+];
+
+let score = 0;
+let answered = 0;
+
+function buildQuiz() {
+  const container = document.getElementById('quizContainer');
+  container.innerHTML = '';
+  score = 0; answered = 0;
+  document.getElementById('scoreDisplay').textContent = '0';
+  document.getElementById('quizProgress').style.width = '0%';
+  document.getElementById('scoreFinal').classList.remove('show');
+
+  questions.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-q';
+    div.id = 'q' + i;
+    div.innerHTML = `
+      <h4>Q${i+1}. ${q.q}</h4>
+      <div class="quiz-options">
+        ${q.options.map((opt, j) => `
+          <button class="quiz-opt" onclick="answer(${i},${j})" id="opt${i}_${j}">${opt}</button>
+        `).join('')}
+      </div>
+      <div class="quiz-feedback" id="fb${i}"></div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function answer(qIdx, optIdx) {
+  const q = questions[qIdx];
+  const opts = document.querySelectorAll(`#q${qIdx} .quiz-opt`);
+  const fb = document.getElementById(`fb${qIdx}`);
+
+  opts.forEach(o => o.disabled = true);
+
+  if (optIdx === q.answer) {
+    opts[optIdx].classList.add('correct');
+    fb.textContent = '✅ Correct! ' + q.explanation;
+    fb.className = 'quiz-feedback show ok';
+    score++;
+    document.getElementById('scoreDisplay').textContent = score;
+  } else {
+    opts[optIdx].classList.add('wrong');
+    opts[q.answer].classList.add('correct');
+    fb.textContent = '❌ Not quite. ' + q.explanation;
+    fb.className = 'quiz-feedback show bad';
+  }
+
+  answered++;
+  document.getElementById('quizProgress').style.width = (answered / questions.length * 100) + '%';
+
+  if (answered === questions.length) {
+    setTimeout(showFinalScore, 600);
+  }
+}
+
+function showFinalScore() {
+  const box = document.getElementById('scoreFinal');
+  box.classList.add('show');
+  document.getElementById('scoreFinalNum').textContent = score;
+
+  let msg, color;
+  if (score >= 9) { msg = "🏆 Outstanding! You're a Life Processes master!"; color = 'var(--accent2)'; }
+  else if (score >= 7) { msg = "🌟 Great job! You know your stuff!"; color = 'var(--accent1)'; }
+  else if (score >= 5) { msg = "📚 Good effort! Review the tricky topics."; color = 'var(--accent4)'; }
+  else { msg = "💪 Keep studying! You'll get there!"; color = 'var(--accent3)'; }
+
+  document.getElementById('scoreFinalNum').style.color = color;
+  document.getElementById('scoreMsg').textContent = msg;
+  box.scrollIntoView({ behavior: 'smooth' });
+}
+
+function resetQuiz() {
+  buildQuiz();
+  window.scrollTo({ top: document.getElementById('quiz').offsetTop, behavior: 'smooth' });
+}
+
+buildQuiz();
+
+// ═══════════════════════════
+// PARTICLES
+// ═══════════════════════════
+const particleWrap = document.getElementById('particles');
+const particleColors = ['#00e5ff','#69ff47','#ff6b6b','#ffcc02','#bf7fff'];
+for (let i = 0; i < 18; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const size = 4 + Math.random() * 8;
+  p.style.cssText = `
+    width: ${size}px; height: ${size}px;
+    left: ${Math.random() * 100}%;
+    background: ${particleColors[Math.floor(Math.random() * particleColors.length)]};
+    animation-duration: ${8 + Math.random() * 12}s;
+    animation-delay: ${-Math.random() * 15}s;
+    border-radius: 50%;
+  `;
+  particleWrap.appendChild(p);
+}
+</script>
+</body>
+</html>
